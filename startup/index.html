@@ -207,6 +207,14 @@ dialog.lb img{display:block;max-width:min(94vw,1200px);max-height:84vh;width:aut
 dialog.lb .x{position:absolute;top:-14px;right:-6px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#12141A;display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.35)}
 dialog.lb p{color:#F3F4F7;text-align:center;font-size:14px;margin:12px auto 0;max-width:70ch}
 
+.edu-h{font-family:var(--display);font-weight:700;font-size:19px;margin:28px 0 12px}
+.edu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.ed{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 18px;display:grid;gap:4px;align-content:start}
+.ed .ver{text-align:left}
+.ed b{font-family:var(--display);font-size:17px;line-height:1.2}
+.ed .dg{font-size:14.5px}
+.ed .aw{font-size:13.5px;color:var(--muted);line-height:1.45;margin-top:4px}
+@media (max-width:860px){.edu{grid-template-columns:1fr}}
 @media (max-width:1000px){.rules{grid-template-columns:repeat(2,minmax(0,1fr))}.phones{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:860px){.nav{display:none}.hero{grid-template-columns:1fr;grid-template-areas:"copy" "fan" "act";row-gap:22px}.fan{justify-self:center;max-width:380px}.shelf{grid-template-columns:repeat(2,minmax(0,1fr))}.wide{grid-template-columns:1fr}.wide.flip .shots{order:0}.about{grid-template-columns:minmax(0,220px) minmax(0,1fr)}.next,.contact{grid-template-columns:1fr}}
 @media (max-width:600px){.pc{grid-template-columns:1fr}.ph{max-width:230px;margin-inline:auto;width:100%}.about{grid-template-columns:1fr}.about .pic{max-width:240px}.rules{grid-template-columns:1fr}.cm-row{grid-template-columns:1fr}.rel{grid-template-columns:auto minmax(0,1fr)}.ver{grid-column:1/-1;text-align:left}.status{margin-left:0}.wide,.pc{padding:18px}}
@@ -406,9 +414,9 @@ button[disabled]{opacity:.6;cursor:progress}
       <div class="ph-h"><span class="icon sm i-pipe"><svg class="ic" aria-hidden="true"><use href="#i-pipe"/></svg></span><div><span class="nm">Econ data pipeline</span><br><span class="tag t-pub">Public on GitHub · Python, R, Claude API</span></div></div>
       <h3>Plain English in, checked data out</h3>
       <ul class="fl">
-        <li><span class="fi"><svg class="ic" aria-hidden="true"><use href="#i-calc"/></svg></span><div><b>Never writes a number</b><span>Claude picks indicator codes; Python copies every value from the source.</span></div></li>
+        <li><span class="fi"><svg class="ic" aria-hidden="true"><use href="#i-calc"/></svg></span><div><b>Never writes a number</b><span>Claude only picks indicator codes from 6 public sources, and you approve them; Python copies every value.</span></div></li>
         <li><span class="fi"><svg class="ic" aria-hidden="true"><use href="#i-fp"/></svg></span><div><b>Same inputs, same outputs</b><span>Raw files are fingerprinted and cached, so rebuilds are byte-identical.</span></div></li>
-        <li><span class="fi"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg></span><div><b>Used by others</b><span>Student teams in Harvard economics courses, since October 2026.</span></div></li>
+        <li><span class="fi"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg></span><div><b>Used by others</b><span>At least 2 Harvard student teams, since October 2026.</span></div></li>
       </ul>
       <h4>Every build checks itself</h4>
       <ul class="fl">
@@ -460,10 +468,11 @@ button[disabled]{opacity:.6;cursor:progress}
     <div class="shots"><button class="zoom" type="button" data-full="img/trek.webp" aria-label="Enlarge the Uzbekistan Trek website"><img src="img/trek.webp" alt="Uzbekistan Trek website: the ambassador program page with photos from Samarkand, Bukhara and the Senate" width="1566" height="951" loading="lazy"></button></div>
     <div class="wtxt">
       <div class="ph-h"><span class="icon sm i-trek"><svg class="ic" aria-hidden="true"><use href="#i-flag"/></svg></span><div><span class="nm">Uzbekistan Trek</span><br><span class="tag t-live">Live · uzbekistantrek.com</span></div></div>
-      <h3>Two treks, nearly 100 students</h3>
+      <h3>Two treks, 100 students</h3>
       <ul class="fl">
-        <li><span class="fi"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg></span><div><b>Two treks</b><span>Harvard and MIT students in 2025 and 2026; we met the President and ministers.</span></div></li>
-        <li><span class="fi"><svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg></span><div><b>The website</b><span>Applications, trips and an ambassador program, built with Claude Code.</span></div></li>
+        <li><span class="fi"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg></span><div><b>Two treks</b><span>Harvard and MIT graduate students in 2025 and 2026; we met the President, ministers and the Senate Chairwoman.</span></div></li>
+        <li><span class="fi"><svg class="ic" aria-hidden="true"><use href="#i-card"/></svg></span><div><b>Built from scratch</b><span>The 8-day program, and as sole treasurer, $140K+ in payments and contracts.</span></div></li>
+        <li><span class="fi"><svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg></span><div><b>The website</b><span>Applications, trips and an ambassador program that opens the trek to other universities, built with Claude Code.</span></div></li>
         <li><span class="fi"><svg class="ic" aria-hidden="true"><use href="#i-trend"/></svg></span><div><b>What is next</b><span>Ambassadors bring their own classmates; the 2027 trek is in March.</span></div></li>
       </ul>
       <a class="plink" href="https://uzbekistantrek.com" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-ext"/></svg>Visit uzbekistantrek.com</a>
@@ -490,12 +499,12 @@ button[disabled]{opacity:.6;cursor:progress}
       <p class="slope">I may not start with the highest intercept, but I bring the steepest slope.</p>
       <div class="metrics">
         <div class="metric"><div class="n">8</div><div class="l">builds with Claude Code</div></div>
-        <div class="metric"><div class="n">24,000</div><div class="l">students in one school-zone model</div></div>
+        <div class="metric"><div class="n">24,000</div><div class="l">students in a city's new school map</div></div>
         <div class="metric"><div class="n">US$9.9B</div><div class="l">World Bank portfolio reviewed</div></div>
         <div class="metric"><div class="n">$1.7M</div><div class="l">UN program run end to end</div></div>
       </div>
       <div class="stack" aria-label="Tools">
-        <span class="chip">R <i>advanced</i></span><span class="chip">Excel <i>advanced</i></span><span class="chip">ArcGIS Pro <i>advanced</i></span><span class="chip">PowerPoint <i>advanced</i></span><span class="chip">Python <i>intermediate</i></span><span class="chip">Stata <i>intermediate</i></span><span class="chip">Claude Code <i>daily</i></span>
+        <span class="chip">R <i>advanced</i></span><span class="chip">Excel <i>advanced</i></span><span class="chip">ArcGIS Pro <i>advanced</i></span><span class="chip">PowerPoint <i>advanced</i></span><span class="chip">Python <i>intermediate</i></span><span class="chip">Stata <i>intermediate</i></span><span class="chip">Claude Code <i>daily</i></span><span class="chip">Claude API <i>in builds</i></span>
       </div>
     </div>
   </div>
@@ -504,11 +513,17 @@ button[disabled]{opacity:.6;cursor:progress}
 <section id="experience" aria-labelledby="exp-h">
   <div class="sh"><div><h2 id="exp-h">Experience</h2><p class="sub">Newest first. Every role, a new sector learned fast.</p></div></div>
   <div class="timeline">
-    <article class="rel"><div class="badge" style="background:#0E7C66">DR</div><div><h3>Consultant, data modeling</h3><div class="org">DillingerRAD · Boston, MA</div><p class="hi">Built the student-level model (Python, Excel, ArcGIS) that places 24,000 students across 45 schools as a district redraws its school map, confirmed by an independent re-run. Then traced where students who leave their neighborhood school go, and built the client deck with the Managing Director.</p></div><div class="ver">2026 to now</div></article>
-    <article class="rel"><div class="badge" style="background:#7A4A8C">H</div><div><h3>Master's in economics, then teaching</h3><div class="org">Harvard University · Econometrics and Quantitative Economics</div><p class="hi">Teaching Assistant for Game Theory and for Central Asia in Global Politics, three sections a week. Earlier: Teaching Fellow for Behavioral Economics, online TA for 85+ students in the HKS Public Leadership Credential, and GIS Research Assistant at the Center for International Development.</p></div><div class="ver">2024 to now</div></article>
-    <article class="rel"><div class="badge" style="background:#5A3FD6">AF</div><div><h3>AI Strategy Fellow</h3><div class="org">The Agency Fund · Nairobi, Kenya; Boston, MA</div><p class="hi">Go-to-market and pricing for an LLM-based policy tool: five customer archetypes built in R and a pricing model for each buyer group.</p></div><div class="ver">2025</div></article>
-    <article class="rel"><div class="badge" style="background:#1F5FA8">WB</div><div><h3>Consultant</h3><div class="org">World Bank · Washington, DC</div><p class="hi">Reviewed almost a thousand project documents and classified 50 projects worth US$9.9B; the Bank's new financing strategy for sugar-related projects drew on our guidance note.</p></div><div class="ver">2023 to 2024</div></article>
-    <article class="rel"><div class="badge" style="background:#2A7FC1">UN</div><div><h3>Project Assistant, acting Project Manager</h3><div class="org">United Nations (FAO) · Uzbekistan</div><p class="hi">Ran budget, tenders and reporting for a $1.7M smart-farming program; yields and incomes of 40 farming families rose 90 to 140 percent.</p></div><div class="ver">2021 to 2022</div></article>
+    <article class="rel"><div class="badge" style="background:#0E7C66">DR</div><div><h3>Consultant</h3><div class="org">Dillinger Research and Applied Data · Boston, MA</div><p class="hi">Redrew a city's school map in ArcGIS Pro for 24,000 students and 45 schools, with a student-level model checked by an independent Python re-run. Built the transition plan, which moves 39% fewer students than a full switch and leaves no school over capacity. Shaped the city's 15 to 25 year school plan with population-growth scenarios and student forecasts for 4,000+ planned homes.</p></div><div class="ver">2026 to now</div></article>
+    <article class="rel"><div class="badge" style="background:#7A4A8C">H</div><div><h3>Master's in economics, then teaching</h3><div class="org">Harvard University · Econometrics and Quantitative Economics</div><p class="hi">Teaching Assistant for Central Asia in Global Politics and Teaching Fellow for Behavioral Economics: managed a class of 75 students, taught them and graded their work. Also online TA for 85+ students in the HKS Public Leadership Credential, and GIS Research Assistant at the Center for International Development.</p></div><div class="ver">2024 to now</div></article>
+    <article class="rel"><div class="badge" style="background:#5A3FD6">AF</div><div><h3>AI Strategy Fellow</h3><div class="org">The Agency Fund · Nairobi, Kenya; Boston, MA</div><p class="hi">Helped deploy an AI tool for evidence-based policy, now in a grant-funded pilot in Pakistan: mapped 5 development banks and key nonprofits (around 300 teams), drafted 4 pricing models and onboarded the full-time go-to-market hire.</p></div><div class="ver">2025</div></article>
+    <article class="rel"><div class="badge" style="background:#1F5FA8">WB</div><div><h3>Intern → Consultant</h3><div class="org">World Bank · Washington, DC</div><p class="hi">Informed the Bank's new sugar financing strategy: co-authored a Bank-wide review that screened 1,000+ documents and labeled 50 projects worth US$9.9B. Helped shape the financing of Costa Rica's $120M agriculture program with a government pitch on results-based disbursement.</p></div><div class="ver">2023 to 2024</div></article>
+    <article class="rel"><div class="badge" style="background:#2A7FC1">UN</div><div><h3>Project Assistant → Acting Project Manager</h3><div class="org">United Nations (FAO) · Uzbekistan</div><p class="hi">Managed a $1.7M smart-farming program that raised 40 farmers' yields 90 to 140%, against a 20% target. When the war in Ukraine stranded $52K of greenhouse covers, found a new supplier in 2 days and kept both seasons on track.</p></div><div class="ver">2021 to 2022</div></article>
+  </div>
+  <h3 class="edu-h">Education</h3>
+  <div class="edu">
+    <div class="ed"><span class="ver">2024 to 2026</span><b>Harvard Kennedy School</b><span class="dg">Master's in economics (Econometrics and Quantitative Economics, STEM)</span><span class="aw">Harvard International Scholarship ($85K); Nurlan Kapparov Fellowship ($50K), its first recipient from Uzbekistan</span></div>
+    <div class="ed"><span class="ver">2022 to 2024</span><b>Auburn University</b><span class="dg">Master of Public Administration</span><span class="aw">GPA 4.0; Outstanding MPA Student Award; Fulbright ($130K), 1 of 3 in Uzbekistan</span></div>
+    <div class="ed"><span class="ver">2015 to 2019</span><b>University of Westminster</b><span class="dg">BA (Hons) Business Administration</span><span class="aw">Elected General Secretary of the Students' Union</span></div>
   </div>
 </section>
 
