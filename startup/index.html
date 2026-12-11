@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}</style>
 <title>Jakhongir Sadiev Builds</title>
-<meta name="description" content="Nine things Jakhongir Sadiev designed and built with Claude Code: apps, agents, a data pipeline and two live websites. AI strategy and operations, Harvard master's in economics, New York.">
+<meta name="description" content="Jakhongir Sadiev combines strategy, quantitative analysis and AI to solve real-world problems: nine projects across products, data systems and workflow automation. Harvard master's in economics, New York.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="I build with AI · Jakhongir Sadiev">
-<meta property="og:description" content="Nine things I designed and built with Claude Code, from a Spanish tutor on my phone to a course platform that takes payments.">
+<meta property="og:title" content="I make complex things work · Jakhongir Sadiev">
+<meta property="og:description" content="I combine strategy, quantitative analysis and AI to solve real-world problems. Nine projects, from concept to implementation.">
 <meta property="og:url" content="https://sadievj97.github.io/startup/">
 <meta property="og:image" content="https://sadievj97.github.io/startup/img/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -20,11 +20,12 @@
 <script>try{document.documentElement.setAttribute('data-mode',localStorage.getItem('js-mode')==='dark'?'dark':'light')}catch(e){document.documentElement.setAttribute('data-mode','light')}</script>
 <style>
 /* VOICE everyday product page: confident, friendly, every claim backed by a screenshot
-   IDEA an app shelf: each build gets an icon and its own product page, like apps on a phone
+   IDEA the person first, AI as a tool: three capability panels, problem, solution and impact for each project,
+        experience up front; each app keeps its icon
    PICTURE three devices from the builds (Spanish tutor, briefing bot, watch) fanned in the hero
    COLOUR tinted ground, ink, indigo accent, spark orange; each app keeps its own icon colour
    TYPE Bricolage Grotesque display + Figtree text, JetBrains Mono for small labels
-   LAYOUT hero copy left, device fan right; shelf grid; product pages; phone stacks title, picture, buttons */
+   LAYOUT hero copy left, device fan right; capability panels; product pages; phone stacks title, picture, buttons */
 :root{
   --bg:#F2F3F9; --surface:#FDFDFF; --ink:#12141A; --muted:#5B6172; --line:#DDE1EA;
   --accent:#3A4BFF; --accent-soft:#E6E9FF; --spark:#FF6B3D; --spark-soft:#FFE9E1; --ok:#139445; --ok-soft:#DDF3E5; --tg:#2A8CD6;
@@ -61,7 +62,7 @@ img{max-width:100%;height:auto}
 .copy{grid-area:copy;align-self:end}
 .act{grid-area:act;align-self:start}
 .kicker{font-family:var(--mono);font-size:13px;color:var(--muted);margin:0 0 16px}
-h1{font-family:var(--display);font-weight:800;font-size:clamp(44px,7vw,84px);line-height:.98;letter-spacing:-.03em;margin:0;text-wrap:balance}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(40px,6vw,72px);line-height:.98;letter-spacing:-.03em;margin:0;text-wrap:balance}
 h1 .hl{background:linear-gradient(transparent 62%,var(--accent-soft) 62%)}
 .lede{max-width:44ch;font-size:19px;color:var(--muted);margin:22px 0 0}
 .lede strong{color:var(--ink);font-weight:600}
@@ -74,7 +75,7 @@ h1 .hl{background:linear-gradient(transparent 62%,var(--accent-soft) 62%)}
 .me img{width:52px;height:52px;border-radius:50%;object-fit:cover;object-position:50% 12%;border:2px solid var(--surface);box-shadow:0 0 0 1px var(--line)}
 .me b{display:block;font-family:var(--display);font-size:18px;line-height:1.15}
 .me span.r{color:var(--muted);font-size:14px}
-.status{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:12.5px;color:var(--ok);background:var(--ok-soft);padding:7px 11px;border-radius:999px;margin-left:auto}
+.status{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:12.5px;color:var(--ok);background:var(--ok-soft);padding:7px 11px;border-radius:999px;margin-left:0}
 .fan{grid-area:fan;position:relative;width:100%;max-width:500px;aspect-ratio:1/1.04;justify-self:end}
 .fan::before{content:"";position:absolute;inset:6% 4% 2% 8%;border-radius:50%;background:radial-gradient(circle at 50% 45%,var(--accent-soft),transparent 70%)}
 .fan img{position:absolute;display:block;height:auto}
@@ -88,16 +89,22 @@ section{padding-block:52px;border-top:1px solid var(--line)}
 h2{font-family:var(--display);font-weight:700;font-size:clamp(28px,3.8vw,40px);line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
 .sub{color:var(--muted);margin:6px 0 0;max-width:56ch}
 
-.shelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.app{display:grid;gap:8px;align-content:start;padding:18px;border-radius:18px;background:var(--surface);border:1px solid var(--line);text-decoration:none;color:inherit;transition:transform .2s ease,border-color .2s ease;min-width:0}
-.app:hover{transform:translateY(-3px);border-color:var(--accent)}
-.app b{font-family:var(--display);font-size:19px;line-height:1.15;margin-top:4px}
+.groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+.grp{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:10px;display:grid;gap:2px;align-content:start;min-width:0}
+.g-prod{grid-row:span 2;align-self:stretch}
+.grp-h{padding:10px 10px 12px;margin-bottom:4px;border-bottom:1px solid var(--line)}
+.grp-k{display:block;font-family:var(--mono);font-size:12px;line-height:1.5;color:var(--muted)}
+.grp-h h3{font-family:var(--display);font-weight:700;font-size:21px;line-height:1.15;letter-spacing:-.01em;margin:4px 0 0}
+.app{display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:14px;row-gap:2px;align-items:start;padding:10px;border-radius:14px;text-decoration:none;color:inherit;transition:background-color .2s ease;min-width:0}
+.app:hover{background:var(--bg)}
+.app>.icon{grid-row:1/span 3}
+.app b{font-family:var(--display);font-size:17.5px;line-height:1.2}
 .app .d{color:var(--muted);font-size:14.5px;line-height:1.4}
 .icon{width:52px;height:52px;border-radius:15px;display:grid;place-items:center;color:#fff;flex:none;box-shadow:inset 0 -3px 0 rgba(0,0,0,.14)}
 .icon .ic{width:26px;height:26px;stroke-width:2}
 .icon.sm{width:44px;height:44px;border-radius:13px}
 .icon.sm .ic{width:22px;height:22px}
-.i-dale{background:#F4C542;color:#B3261E}.i-cut{background:#E0407A}.i-flip{background:#0F5C63}.i-brief{background:#F08A24}.i-radar{background:#2A8CD6}
+.i-logo{background:none;box-shadow:none;overflow:hidden}.i-logo img{display:block;width:100%;height:100%}.i-cut{background:#E0407A}.i-flip{background:#0F5C63}.i-brief{background:#F08A24}.i-radar{background:#2A8CD6}
 .i-pipe{background:#0E7C66}.i-agent{background:#23262F}.i-ed{background:#B3262F}.i-trek{background:#F5B82E;color:#1B2A4A}
 .tag{font-family:var(--mono);font-size:11.5px;color:var(--muted);display:inline-flex;gap:7px;align-items:center;margin-top:2px}
 .tag::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--tc,var(--muted));flex:none}
@@ -105,6 +112,8 @@ h2{font-family:var(--display);font-weight:700;font-size:clamp(28px,3.8vw,40px);l
 
 .gh{margin-bottom:20px}
 .gh .sub{margin-top:4px}
+.gh .kicker{margin:0 0 8px}
+.wide+.phones{margin-top:16px}
 .phones{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .pc{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:22px;padding:22px;border-radius:20px;background:var(--surface);border:1px solid var(--line);align-items:start;min-width:0}
 .ph{display:grid;gap:10px;align-content:start}
@@ -114,6 +123,20 @@ h2{font-family:var(--display);font-weight:700;font-size:clamp(28px,3.8vw,40px);l
 .zoom img{display:block;width:100%}
 .zoom::after{content:"";position:absolute;right:8px;bottom:8px;width:30px;height:30px;border-radius:50%;background:color-mix(in srgb,var(--ink) 72%,transparent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='6'/%3E%3Cpath d='M20 20l-4.5-4.5M11 8.5v5M8.5 11h5'/%3E%3C/svg%3E") center/18px no-repeat;opacity:0;transition:opacity .2s ease}
 .zoom:hover::after,.zoom:focus-visible::after{opacity:1}
+.car{display:grid;gap:8px;min-width:0}
+.car-track{display:grid;grid-auto-flow:column;grid-auto-columns:100%;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;border-radius:12px}
+.car-track::-webkit-scrollbar{display:none}
+.car-track>.zoom{scroll-snap-align:start;min-width:0}
+.car-track:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.car-nav{display:flex;align-items:center;justify-content:center;gap:12px}
+.car-btn{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);display:grid;place-items:center;padding:0;cursor:pointer}
+.car-btn:hover:not(:disabled){border-color:var(--accent);color:var(--accent)}
+.car-btn:disabled{opacity:.35;cursor:default}
+.car-btn .ic{width:16px;height:16px}
+.car-dots{display:flex;gap:6px}
+.car-dots i{width:7px;height:7px;border-radius:50%;background:var(--line);transition:background-color .2s ease}
+.car-dots i.on{background:var(--accent)}
+.car-cap{text-align:center}
 .ptxt{display:grid;gap:12px;align-content:start;min-width:0}
 .ph-h{display:flex;gap:12px;align-items:center}
 .ph-h .nm{font-family:var(--display);font-weight:700;font-size:15px;color:var(--muted)}
@@ -124,6 +147,10 @@ h2{font-family:var(--display);font-weight:700;font-size:clamp(28px,3.8vw,40px);l
 .fi .ic{width:18px;height:18px}
 .fl b{display:block;font-weight:600;line-height:1.3}
 .fl span:not(.fi){color:var(--muted);font-size:14.5px;line-height:1.45;display:block}
+.psi .p-pr .fi{background:var(--spark-soft);color:var(--spark)}
+.psi .p-im .fi{background:var(--ok-soft);color:var(--ok)}
+.psi b{font-family:var(--mono);font-size:12px;font-weight:600;line-height:1.3;color:var(--muted)}
+.psi span:not(.fi){color:var(--ink);font-size:15px;line-height:1.5;margin-top:3px}
 .cap{margin:0;font-size:13px;color:var(--muted);font-style:italic}
 .plink{display:inline-flex;gap:7px;align-items:center;font-family:var(--mono);font-size:13px;color:var(--accent);text-decoration:none;min-height:32px}
 .plink:hover{text-decoration:underline}
@@ -137,9 +164,13 @@ h2{font-family:var(--display);font-weight:700;font-size:clamp(28px,3.8vw,40px);l
 .fd-play{position:absolute;inset:0;margin:auto;width:52px;height:52px;border-radius:50%;border:0;padding:0;background:rgba(18,20,26,.78);color:#fff;display:none;place-items:center;cursor:pointer}
 .fd-play .ic{width:22px;height:22px}
 .flipdemo.paused .fd-play{display:grid}
-.fd-wrist{display:block;width:100%;height:auto;overflow:visible}
-.fd-cv{stroke:#9AA3AE;transition:stroke .15s ease}
-.fd-cv.on{stroke:#fff}
+.fd-wrist{position:relative;width:88%;justify-self:center;aspect-ratio:711/1593}
+.fd-pose{position:absolute;inset:0;display:block;width:100%;height:100%}
+.fd-p-l,.fd-p-r{opacity:0}
+.fd-face,.fd-turn{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.fd-cv{fill:none;stroke:#fff;stroke-width:18;stroke-linecap:round;stroke-linejoin:round;opacity:0;transition:opacity .1s ease}
+.fd-cv.on{opacity:1}
+.fd-turn g{fill:none;stroke:var(--accent);stroke-width:14;stroke-linecap:round;stroke-linejoin:round}
 .wide{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:30px;align-items:center;padding:24px;border-radius:22px;background:var(--surface);border:1px solid var(--line);margin-top:16px}
 .wide.flip .shots{order:2}
 .shots{display:grid;gap:12px;min-width:0}
@@ -163,10 +194,13 @@ h2{font-family:var(--display);font-weight:700;font-size:clamp(28px,3.8vw,40px);l
 .about .pic{width:100%;aspect-ratio:600/695;object-fit:cover;border-radius:20px;display:block}
 .about p{margin:0 0 12px;max-width:62ch}
 .slope{font-family:var(--display);font-weight:700;font-size:21px;line-height:1.25;color:var(--ink);border-left:3px solid var(--spark);padding-left:14px;margin:16px 0 20px!important}
-.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:18px}
-.metric{padding:14px 16px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
-.metric .n{font-family:var(--display);font-weight:800;font-size:clamp(24px,2.6vw,30px);letter-spacing:-.02em;line-height:1;white-space:nowrap}
-.metric .l{font-size:13.5px;color:var(--muted);line-height:1.35;margin-top:6px}
+.story{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.story li{position:relative;background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--sc);border-radius:16px;padding:14px 18px 16px;display:grid;gap:4px;align-content:start;min-width:0}
+.story li:nth-child(1){--sc:var(--accent)}.story li:nth-child(2){--sc:color-mix(in srgb,var(--accent) 50%,var(--spark))}.story li:nth-child(3){--sc:var(--spark)}
+.story li:not(:last-child)::after{content:"→";position:absolute;z-index:1;right:-20px;top:50%;width:26px;height:26px;margin-top:-13px;border-radius:50%;background:var(--bg);border:1px solid var(--line);display:grid;place-items:center;font:600 13px/1 var(--mono);color:var(--muted)}
+.st-k{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.story b{font-family:var(--display);font-weight:700;font-size:18.5px;line-height:1.2}
+.story li>span:last-child{color:var(--muted);font-size:14.5px;line-height:1.45}
 .stack{display:flex;flex-wrap:wrap;gap:8px}
 .chip{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:13px;padding:7px 11px;border-radius:999px;border:1px solid var(--line);background:var(--surface)}
 .chip i{font-style:normal;color:var(--muted)}
@@ -180,6 +214,12 @@ h2{font-family:var(--display);font-weight:700;font-size:clamp(28px,3.8vw,40px);l
 .rel .org{color:var(--muted);font-size:14px}
 .rel .hi{margin:6px 0 0;font-size:15px}
 .ver{font-family:var(--mono);font-size:12.5px;text-align:right;white-space:nowrap;color:var(--muted)}
+.glance{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.gl{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 18px;display:grid;grid-template-columns:46px minmax(0,1fr);gap:14px;align-items:start;min-width:0}
+.gl h3{font-family:var(--display);font-size:18px;line-height:1.2;margin:0}
+.gl .gr{display:block;font-family:var(--mono);font-size:12.5px;color:var(--muted);margin-top:3px}
+.gl p{margin:8px 0 0;font-size:15px;line-height:1.5}
+.gl strong{font-weight:700;background:linear-gradient(transparent 58%,var(--spark-soft) 58%)}
 
 .next{background:var(--accent-soft);border-radius:22px;padding:30px;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:30px;align-items:center}
 .next .fl{gap:16px}
@@ -192,6 +232,9 @@ h2{font-family:var(--display);font-weight:700;font-size:clamp(28px,3.8vw,40px);l
 .contact .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
 .addr{font-family:var(--mono);font-size:15px;padding:11px 14px;border-radius:10px;background:color-mix(in srgb,var(--bg) 12%,var(--ink));color:var(--bg);user-select:all;overflow-wrap:anywhere}
 .contact .acts .btn{background:var(--bg);color:var(--ink);border-color:var(--bg)}
+.demo{display:grid;gap:10px;align-content:start;min-width:0}
+.demo h3{font-family:var(--display);font-weight:700;font-size:22px;line-height:1.15;margin:0;color:var(--bg)}
+.contact .demo>p{margin:0 0 4px}
 .composer{background:var(--surface);color:var(--ink);border-radius:18px;padding:16px;display:grid;gap:10px}
 .cm-head{display:flex;gap:10px;align-items:center;padding-bottom:10px;border-bottom:1px solid var(--line)}
 .cm-av{width:40px;height:40px;border-radius:50%;object-fit:cover;object-position:50% 10%;flex:none;background:var(--accent-soft)}
@@ -218,7 +261,7 @@ dialog.lb img{display:block;max-width:min(94vw,1200px);max-height:84vh;width:aut
 dialog.lb .x{position:absolute;top:-14px;right:-6px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#12141A;display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.35)}
 dialog.lb p{color:#F3F4F7;text-align:center;font-size:14px;margin:12px auto 0;max-width:70ch}
 
-.edu-h{font-family:var(--display);font-weight:700;font-size:19px;margin:28px 0 12px}
+.edu-h,.st-h{font-family:var(--display);font-weight:700;font-size:19px;margin:28px 0 12px}
 .edu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .ed{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 18px;display:grid;gap:4px;align-content:start}
 .ed .ver{text-align:left}
@@ -226,12 +269,12 @@ dialog.lb p{color:#F3F4F7;text-align:center;font-size:14px;margin:12px auto 0;ma
 .ed .dg{font-size:14.5px}
 .ed .aw{font-size:13.5px;color:var(--muted);line-height:1.45;margin-top:4px}
 @media (max-width:860px){.edu{grid-template-columns:1fr}}
-@media (max-width:1000px){.rules{grid-template-columns:repeat(2,minmax(0,1fr))}.phones{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:1000px){.rules{grid-template-columns:repeat(2,minmax(0,1fr))}.phones{grid-template-columns:1fr}}
+@media (max-width:860px){.story{grid-template-columns:1fr}.story li:not(:last-child)::after{content:"↓";right:auto;left:50%;top:auto;bottom:-20px;margin:0 0 0 -13px}}
 @media (max-width:860px){.nav{display:none}.hero{grid-template-columns:1fr;grid-template-areas:"copy" "fan" "act";row-gap:22px}.fan{justify-self:center;max-width:380px}.wide{grid-template-columns:1fr}.wide.flip .shots{order:0}.about{grid-template-columns:minmax(0,220px) minmax(0,1fr)}.next,.contact{grid-template-columns:1fr}}
 @media (max-width:600px){.pc{grid-template-columns:1fr}.ph{max-width:230px;margin-inline:auto;width:100%}.about{grid-template-columns:1fr}.about .pic{max-width:240px}.rules{grid-template-columns:1fr}.cm-row{grid-template-columns:1fr}.rel{grid-template-columns:auto minmax(0,1fr)}.ver{grid-column:1/-1;text-align:left}.status{margin-left:0}.wide,.pc{padding:18px}}
 @media (max-width:1000px){.pc.pc-x{grid-template-columns:minmax(0,190px) minmax(0,1fr)}.pc-x .flipdemo{grid-column:1/-1;width:100%;max-width:400px;justify-self:center}}
-@media (max-width:600px){.pc.pc-x{grid-template-columns:1fr}.shelf{grid-template-columns:repeat(2,minmax(0,1fr))}.shelf .app:last-child{grid-column:1/-1}}
-@media (max-width:400px){.shelf{grid-template-columns:1fr}}
+@media (max-width:600px){.pc.pc-x{grid-template-columns:1fr}.groups,.glance{grid-template-columns:1fr}.g-prod{grid-row:auto}}
 @media (prefers-reduced-motion:reduce){.dot,.fan .f3{animation:none}.app{transition:none}html{scroll-behavior:auto}}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 
@@ -317,188 +360,71 @@ button[disabled]{opacity:.6;cursor:progress}
 
 <div class="bar"><div class="wrap">
   <a class="logo" href="#top">jakhongir<b>.build</b></a>
-  <div class="bar-r"><nav class="nav" aria-label="Sections"><a href="#builds">Builds</a><a href="#rules">How I build</a><a href="#experience">Experience</a><a href="#talk">Contact</a></nav><button class="mode-btn" id="modeBtn" type="button" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-moon"/></svg><span>Dark mode</span></button></div>
+  <div class="bar-r"><nav class="nav" aria-label="Sections"><a href="#builds">Projects</a><a href="#rules">How I build</a><a href="#experience">Experience</a><a href="#talk">Contact</a></nav><button class="mode-btn" id="modeBtn" type="button" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-moon"/></svg><span>Dark mode</span></button></div>
 </div></div>
 
 <div class="wrap" id="top">
 <header class="hero">
   <div class="copy">
-    <p class="kicker">AI strategy and operations · Harvard master's in economics</p>
-    <h1>I build <span class="hl">with AI</span></h1>
-    <p class="lede"><strong>I designed and built nine things with Claude Code</strong>, from a Spanish tutor on my phone to a course platform that takes payments. One step at a time, with a check at every step.</p>
+    <p class="kicker">Strategy and operations · Harvard master's in economics</p>
+    <h1>I make complex things <span class="hl">work.</span></h1>
+    <p class="lede"><strong>I combine strategy, quantitative analysis and AI to solve real-world problems.</strong> Here are nine projects where I have taken an idea from concept to implementation.</p>
   </div>
   <div class="fan" aria-hidden="true">
-    <img class="f1" src="img/dale.webp" alt="" width="640" height="1144">
+    <img class="f1" src="img/dale.webp" alt="" width="640" height="1135">
     <img class="f2" src="img/briefing.webp" alt="" width="640" height="1265">
     <img class="f3" src="img/watch.webp" alt="" width="420" height="670">
   </div>
   <div class="act">
     <div class="cta">
-      <a class="btn primary" href="#builds"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg>See the builds</a>
+      <a class="btn primary" href="#builds"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg>See the projects</a>
       <a class="btn pdf-only" href="Portfolio_JakhongirSadiev.pdf" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-down"/></svg>Portfolio PDF</a>
       <button class="btn" type="button" data-copy="sadievj@gmail.com"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg><span>Copy email</span></button>
     </div>
     <div class="me">
       <img src="img/me.jpg" alt="Jakhongir Sadiev" width="600" height="695">
       <div><b>Jakhongir Sadiev</b><span class="r">New York, NY · github.com/sadievj97</span></div>
-      <span class="status"><span class="dot" aria-hidden="true"></span>Available now</span>
+      <span class="status"><span class="dot" aria-hidden="true"></span>Open to strategy, consulting and AI roles</span>
     </div>
   </div>
 </header>
 
 <section id="builds" aria-labelledby="builds-h">
-  <div class="sh"><div><h2 id="builds-h">Nine builds, from phone to platform</h2><p class="sub">All built with Claude Code. Tap one to see how it works.</p></div></div>
-  <div class="shelf">
-    <a class="app" href="#dale"><span class="icon i-dale"><svg class="ic" aria-hidden="true"><use href="#i-speech"/></svg></span><b>¡Dale!</b><span class="d">Spanish tutor that tracks the words I know</span><span class="tag t-priv">Private · demo</span></a>
-    <a class="app" href="#cutcoach"><span class="icon i-cut"><svg class="ic" aria-hidden="true"><use href="#i-dumbbell"/></svg></span><b>CutCoach</b><span class="d">Training app for my phone and my watch</span><span class="tag t-pub">Public on GitHub</span></a>
-    <a class="app" href="#wristflip"><span class="icon i-flip"><svg class="ic" aria-hidden="true"><use href="#i-watch"/></svg></span><b>WristFlip</b><span class="d">Turns e-book pages from my watch</span><span class="tag t-priv">Private · demo</span></a>
-    <a class="app" href="#briefing"><span class="icon i-brief"><svg class="ic" aria-hidden="true"><use href="#i-sun"/></svg></span><b>Morning briefing</b><span class="d">Calendar, inbox triage and mentions</span><span class="tag t-tg">Daily · Telegram</span></a>
-    <a class="app" href="#radar"><span class="icon i-radar"><svg class="ic" aria-hidden="true"><use href="#i-radar"/></svg></span><b>Startup radar</b><span class="d">AI deals, each with its source</span><span class="tag t-tg">Scheduled · Telegram</span></a>
-    <a class="app" href="#pipeline"><span class="icon i-pipe"><svg class="ic" aria-hidden="true"><use href="#i-pipe"/></svg></span><b>Econ data pipeline</b><span class="d">Plain-English requests become checked datasets</span><span class="tag t-pub">Used at Harvard</span></a>
-    <a class="app" href="#agent"><span class="icon i-agent"><svg class="ic" aria-hidden="true"><use href="#i-brief"/></svg></span><b>Job-search agent</b><span class="d">Scores postings and tailors resumes; I approve</span><span class="tag t-pub">Public on GitHub</span></a>
-    <a class="app" href="#edtrain"><span class="icon i-ed"><svg class="ic" aria-hidden="true"><use href="#i-cap"/></svg></span><b>EdTrain</b><span class="d">Course platform with a builder and payments</span><span class="tag t-live">Live website</span></a>
-    <a class="app" href="#trek"><span class="icon i-trek"><svg class="ic" aria-hidden="true"><use href="#i-flag"/></svg></span><b>Uzbekistan Trek</b><span class="d">Trek website with applications and ambassadors</span><span class="tag t-live">Live website</span></a>
+  <div class="sh"><div><h2 id="builds-h">Nine projects, three capabilities</h2><p class="sub">All built with Claude Code. Tap one to see the problem, the solution and the impact.</p></div></div>
+  <div class="groups">
+    <div class="grp g-prod">
+      <div class="grp-h"><span class="grp-k">01 · Product thinking · user experience · implementation</span><h3>Products and digital solutions</h3></div>
+      <a class="app" href="#edtrain"><span class="icon sm i-ed"><svg class="ic" aria-hidden="true"><use href="#i-cap"/></svg></span><b>EdTrain</b><span class="d">Course platform with a builder and payments</span><span class="tag t-live">Live website</span></a>
+      <a class="app" href="#trek"><span class="icon sm i-trek"><svg class="ic" aria-hidden="true"><use href="#i-flag"/></svg></span><b>Uzbekistan Trek</b><span class="d">Trek website with applications and ambassadors</span><span class="tag t-live">Live website</span></a>
+      <a class="app" href="#wristflip"><span class="icon sm i-flip"><svg class="ic" aria-hidden="true"><use href="#i-watch"/></svg></span><b>WristFlip</b><span class="d">Turns e-book pages from my watch</span><span class="tag t-priv">Private · demo</span></a>
+      <a class="app" href="#dale"><span class="icon sm i-logo"><img src="img/dale-icon.webp" alt="" width="128" height="128"></span><b>¡Dale!</b><span class="d">Spanish tutor that tracks the words I know</span><span class="tag t-priv">Private · demo</span></a>
+      <a class="app" href="#cutcoach"><span class="icon sm i-cut"><svg class="ic" aria-hidden="true"><use href="#i-dumbbell"/></svg></span><b>CutCoach</b><span class="d">Training app for my phone and my watch</span><span class="tag t-pub">Public on GitHub</span></a>
+    </div>
+    <div class="grp g-data">
+      <div class="grp-h"><span class="grp-k">02 · Quantitative reasoning · reproducibility · rigor</span><h3>Data and analytical systems</h3></div>
+      <a class="app" href="#pipeline"><span class="icon sm i-pipe"><svg class="ic" aria-hidden="true"><use href="#i-pipe"/></svg></span><b>Econ data pipeline</b><span class="d">Plain-English requests become checked datasets</span><span class="tag t-pub">Used at Harvard</span></a>
+    </div>
+    <div class="grp g-ai">
+      <div class="grp-h"><span class="grp-k">03 · Process improvement · automation · responsible AI</span><h3>AI and workflow automation</h3></div>
+      <a class="app" href="#briefing"><span class="icon sm i-brief"><svg class="ic" aria-hidden="true"><use href="#i-sun"/></svg></span><b>Morning briefing</b><span class="d">Calendar, inbox triage and mentions</span><span class="tag t-tg">Daily · Telegram</span></a>
+      <a class="app" href="#radar"><span class="icon sm i-radar"><svg class="ic" aria-hidden="true"><use href="#i-radar"/></svg></span><b>Startup radar</b><span class="d">AI deals, each with its source</span><span class="tag t-tg">Scheduled · Telegram</span></a>
+      <a class="app" href="#agent"><span class="icon sm i-agent"><svg class="ic" aria-hidden="true"><use href="#i-brief"/></svg></span><b>Job-search agent</b><span class="d">Scores postings and tailors resumes; I approve</span><span class="tag t-pub">Public on GitHub</span></a>
+    </div>
   </div>
 </section>
 
-<section aria-labelledby="phone-h">
-  <div class="gh"><h2 id="phone-h">On my phone</h2><p class="sub">Five tools that live on my phone and my wrist.</p></div>
-  <div class="phones">
-    <article class="pc" id="dale">
-      <div class="ph"><button class="zoom" type="button" data-full="img/dale.webp" aria-label="Enlarge the ¡Dale! screenshot"><img src="img/dale.webp" alt="¡Dale! home screen: today's plan with review cards, a lesson and practice, and a 26-day streak" width="640" height="1144" loading="lazy"></button></div>
-      <div class="ptxt">
-        <div class="ph-h"><span class="icon sm i-dale"><svg class="ic" aria-hidden="true"><use href="#i-speech"/></svg></span><div><span class="nm">¡Dale!</span><br><span class="tag t-priv">Private · demo on request</span></div></div>
-        <h3>A Spanish tutor built on habit</h3>
-        <ul class="fl">
-          <li><span class="fi"><svg class="ic" aria-hidden="true"><use href="#i-calendar"/></svg></span><div><b>A plan for every day</b><span>Review cards, a lesson and practice, with a daily streak to keep.</span></div></li>
-          <li><span class="fi"><svg class="ic" aria-hidden="true"><use href="#i-cards"/></svg></span><div><b>Words that stick</b><span>Gives me new words and tracks which ones I remember; the ones I miss come back.</span></div></li>
-          <li><span class="fi"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg></span><div><b>Real conversation</b><span>A chat tab to practice, plus grammar and listening.</span></div></li>
-        </ul>
-      </div>
-    </article>
-    <article class="pc" id="cutcoach">
-      <div class="ph"><div class="duo"><button class="zoom" type="button" data-full="img/cutcoach.webp" aria-label="Enlarge the CutCoach phone screenshot" data-cap="Sleep details blurred."><img src="img/cutcoach.webp" alt="CutCoach evening screen: steps to go, two suggested progressions and the chosen session, Strength A" width="640" height="1261" loading="lazy"></button><img class="w" src="img/watch.webp" alt="CutCoach watch screen: a pull-up set with a target of 8 reps" width="420" height="670" loading="lazy"></div><p class="cap">Sleep details blurred. Watch screen drawn from the app's layout code.</p></div>
-      <div class="ptxt">
-        <div class="ph-h"><span class="icon sm i-cut"><svg class="ic" aria-hidden="true"><use href="#i-dumbbell"/></svg></span><div><span class="nm">CutCoach</span><br><span class="tag t-pub">Public on GitHub · Kotlin · 215 tests</span></div></div>
-        <h3>Claude suggests, the rules decide</h3>
-        <ul class="fl">
-          <li><span class="fi"><svg class="ic" aria-hidden="true"><use href="#i-heart"/></svg></span><div><b>Reads my Galaxy Watch</b><span>Sleep, heart rate and steps through Health Connect; the data stays on the phone.</span></div></li>
-          <li><span class="fi"><svg class="ic" aria-hidden="true"><use href="#i-list"/></svg></span><div><b>Rules decide</b><span>A rules engine runs the 24-week plan; Claude only suggests, and the app checks every suggestion.</span></div></li>
-          <li><span class="fi"><svg class="ic" aria-hidden="true"><use href="#i-watch"/></svg></span><div><b>On my wrist</b><span>A watch app runs each workout: timers, sets and reps.</span></div></li>
-        </ul>
-        <a class="plink" href="https://github.com/sadievj97/workout-app-public" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-code"/></svg>View the code on GitHub</a>
-      </div>
-    </article>
-    <article class="pc pc-x" id="wristflip">
-      <div class="ph"><div class="duo"><button class="zoom" type="button" data-full="img/wristflip.webp" aria-label="Enlarge the WristFlip phone screen" data-cap="Screen drawn from the app's layout code."><img src="img/wristflip.webp" alt="WristFlip phone screen: page tapping on, the watch app found on Galaxy Watch8, and the last action, Next page from a watch flick" width="640" height="1274" loading="lazy"></button><img class="w" src="img/wristflip-watch.webp" alt="WristFlip watch screen: tap the left side to go back or the right side to go forward, with Phone ready at the top and Flick on at the bottom" width="420" height="670" loading="lazy"></div><p class="cap">Screens drawn from the app's layout code.</p></div>
-      <div class="ptxt">
-        <div class="ph-h"><span class="icon sm i-flip"><svg class="ic" aria-hidden="true"><use href="#i-watch"/></svg></span><div><span class="nm">WristFlip</span><br><span class="tag t-priv">Private · demo on request · Java</span></div></div>
-        <h3>My watch turns the page</h3>
-        <ul class="fl">
-          <li><span class="fi"><svg class="ic" aria-hidden="true"><use href="#i-watch"/></svg></span><div><b>Three ways to turn</b><span>A wrist flick, a turn of the bezel or a tap on the watch, forward or back.</span></div></li>
-          <li><span class="fi"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg></span><div><b>Taps only where it should</b><span>Works only inside reading apps, never on the lock screen, and has no internet access.</span></div></li>
-          <li><span class="fi"><svg class="ic" aria-hidden="true"><use href="#i-checkc"/></svg></span><div><b>Ignores ordinary movement</b><span>Tested on 21 simulated motions: checking the time, fidgeting and bumps do not turn the page.</span></div></li>
-        </ul>
-        <p class="note">Where it could go next: anywhere hands are busy. A cook following a recipe, a musician turning sheet music, a mechanic reading a manual in gloves, or someone with arthritis or a tremor who finds tapping a screen hard.</p>
-      </div>
-      <figure class="flipdemo">
-        <div class="fd-stage">
-          <div class="fd-phone"><video muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" poster="img/wristflip-flip.webp" width="360" height="708" aria-label="Screen recording: e-book pages turning forward and back, on a loop"><source src="img/wristflip-flip.mp4" type="video/mp4"><source src="img/wristflip-flip.webm" type="video/webm"></video><button class="fd-play" type="button" aria-label="Play the page-turn loop"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor" stroke="none"/></svg></button></div>
-          <svg class="fd-wrist" viewBox="14 50 172 250" aria-hidden="true">
-            <defs><linearGradient id="fdFadeG" x1="0" y1="0" x2="0" y2="1"><stop offset=".86" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><mask id="fdFade" maskUnits="userSpaceOnUse" x="0" y="0" width="200" height="300"><rect width="200" height="300" fill="url(#fdFadeG)"/></mask></defs>
-            <g class="fd-mo-l" fill="none" stroke="var(--accent)" stroke-width="4" stroke-linecap="round" opacity="0"><path d="M50 74 q-15 20 -7 46"/><path d="M34 62 q-20 30 -9 64"/></g>
-            <g class="fd-mo-r" fill="none" stroke="var(--accent)" stroke-width="4" stroke-linecap="round" opacity="0"><path d="M150 74 q15 20 7 46"/><path d="M166 62 q20 30 9 64"/></g>
-            <g mask="url(#fdFade)"><g class="fd-arm">
-              <path d="M64 360 C69 290 73 240 76 200 L124 200 C127 240 131 290 136 360 Z" fill="#E9B48A"/>
-              <path d="M77 204 C70 178 66 150 67 124 C67 108 71 97 79 92 C80 84 87 79 94 81 C98 74 107 73 111 79 C115 74 124 75 127 83 C133 86 136 94 135 104 C135 136 131 170 123 204 Z" fill="#E9B48A"/>
-              <path d="M95 83 v12 M111 81 v13" stroke="#C98B5F" stroke-width="2.4" stroke-linecap="round" fill="none"/>
-              <path d="M125 156 C137 152 143 140 140 128 C138 120 130 119 127 127 Z" fill="#DDA276"/>
-              <rect x="70" y="200" width="60" height="50" rx="8" fill="#2A2D35"/>
-              <rect x="127" y="218" width="7" height="14" rx="2" fill="#4B4F5A"/>
-              <circle cx="100" cy="225" r="31" fill="#4B4F5A"/>
-              <circle cx="100" cy="225" r="26" fill="#0A0C0F"/>
-              <path class="fd-hl-l" d="M100 199 A26 26 0 0 0 100 251 Z" fill="#0F5C63" opacity="0"/>
-              <path class="fd-hl-r" d="M100 199 A26 26 0 0 1 100 251 Z" fill="#0F5C63" opacity="0"/>
-              <path class="fd-cv fd-cv-l" d="M93 218 l-7 7 l7 7" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-              <path class="fd-cv fd-cv-r" d="M107 218 l7 7 l-7 7" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-            </g></g>
-          </svg>
-        </div>
-        <figcaption class="cap">Screen recording, on a loop: pages turning forward and back. The wrist is a drawing.</figcaption>
-      </figure>
-    </article>
-    <article class="pc" id="briefing">
-      <div class="ph"><button class="zoom" type="button" data-full="img/briefing.webp" aria-label="Enlarge the morning briefing screenshot" data-cap="Personal details blurred."><img src="img/briefing.webp" alt="Morning briefing in Telegram: calendar, email triage, tagged messages and news, with personal details blurred" width="640" height="1265" loading="lazy"></button><p class="cap">Personal details blurred.</p></div>
-      <div class="ptxt">
-        <div class="ph-h"><span class="icon sm i-brief"><svg class="ic" aria-hidden="true"><use href="#i-sun"/></svg></span><div><span class="nm">Morning briefing</span><br><span class="tag t-tg">Daily · Telegram bot</span></div></div>
-        <h3>My inbox, triaged every morning</h3>
-        <ul class="fl">
-          <li><span class="fi"><svg class="ic" aria-hidden="true"><use href="#i-calendar"/></svg></span><div><b>Calendar</b><span>Today's events, or a plain "no events today."</span></div></li>
-          <li><span class="fi"><svg class="ic" aria-hidden="true"><use href="#i-inbox"/></svg></span><div><b>Triage</b><span>Flags what needs action and says what to do.</span></div></li>
-          <li><span class="fi"><svg class="ic" aria-hidden="true"><use href="#i-at"/></svg></span><div><b>Mentions</b><span>Teams, Slack and LinkedIn in one place.</span></div></li>
-          <li><span class="fi"><svg class="ic" aria-hidden="true"><use href="#i-news"/></svg></span><div><b>News</b><span>Top stories, each linked to its source.</span></div></li>
-        </ul>
-      </div>
-    </article>
-    <article class="pc" id="radar">
-      <div class="ph"><button class="zoom" type="button" data-full="img/radar.webp" aria-label="Enlarge the startup radar screenshot"><img src="img/radar.webp" alt="Startup radar in Telegram: AI funding rounds and acquisitions, each with a source link" width="640" height="1265" loading="lazy"></button></div>
-      <div class="ptxt">
-        <div class="ph-h"><span class="icon sm i-radar"><svg class="ic" aria-hidden="true"><use href="#i-radar"/></svg></span><div><span class="nm">Startup radar</span><br><span class="tag t-tg">Scheduled · Telegram bot</span></div></div>
-        <h3>AI deals, each with its source</h3>
-        <ul class="fl">
-          <li><span class="fi"><svg class="ic" aria-hidden="true"><use href="#i-dollar"/></svg></span><div><b>Deals</b><span>Funding rounds and acquisitions in AI, each linked to its source.</span></div></li>
-          <li><span class="fi"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg></span><div><b>Checked sources</b><span>It leaves out what it cannot verify, and says so.</span></div></li>
-          <li><span class="fi"><svg class="ic" aria-hidden="true"><use href="#i-bulb"/></svg></span><div><b>Ideas</b><span>A second feed suggests startup ideas for the US and Central Asia.</span></div></li>
-        </ul>
-      </div>
-    </article>
+<section id="glance" aria-labelledby="glance-h">
+  <div class="sh"><div><h2 id="glance-h">Experience at a glance</h2><p class="sub">Consulting, international development and AI strategy: the experience behind the builds.</p></div><a class="plink" href="#experience">Full experience and education<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+  <div class="glance">
+    <article class="gl"><div class="badge" style="background:#0E7C66">DR</div><div><h3>Dillinger Research and Applied Data</h3><span class="gr">Consultant · 2026 to now</span><p>Redrew a city's school map for <strong>24,000 students</strong> and 45 schools.</p></div></article>
+    <article class="gl"><div class="badge" style="background:#5A3FD6">AF</div><div><h3>The Agency Fund</h3><span class="gr">AI Strategy Fellow · 2025</span><p>Helped deploy an <strong>AI tool for evidence-based policy</strong>, now in a grant-funded pilot in Pakistan.</p></div></article>
+    <article class="gl"><div class="badge" style="background:#1F5FA8">WB</div><div><h3>World Bank</h3><span class="gr">Intern → Consultant · 2023 to 2024</span><p>Helped shape the financing of Costa Rica's <strong>$120M</strong> agriculture program.</p></div></article>
+    <article class="gl"><div class="badge" style="background:#2A7FC1">UN</div><div><h3>United Nations (FAO)</h3><span class="gr">Project Assistant → Acting Project Manager · 2021 to 2022</span><p>Managed a <strong>$1.7M</strong> program that raised 40 farmers' yields 90 to 140%.</p></div></article>
   </div>
 </section>
 
-<section aria-labelledby="data-h">
-  <div class="gh"><h2 id="data-h">Data and agents</h2><p class="sub">Two Python projects, both public on GitHub.</p></div>
-  <article class="wide" id="pipeline">
-    <div class="shots">
-      <figure style="margin:0"><button class="zoom" type="button" data-full="img/pipeline-build.webp" aria-label="Enlarge the Review and build tab" data-cap="The Review and build tab: five data specs, three built and passed validation."><img src="img/pipeline-build.webp" alt="Econ data pipeline Review and build tab listing five data specs and their build status" width="1002" height="464" loading="lazy"></button><figcaption class="cap" style="margin-top:6px">The Review and build tab: five data specs, three built and passed validation.</figcaption></figure>
-      <figure style="margin:0"><button class="zoom" type="button" data-full="img/pipeline-check.webp" aria-label="Enlarge the validation report" data-cap="Excerpt of the actual validation report and growth accounting files."><img src="img/pipeline-check.webp" alt="Validation report for Uzbekistan and Kazakhstan, 2000 to 2023: known values match the source, plus a growth accounting table" width="1026" height="564" loading="lazy"></button><figcaption class="cap" style="margin-top:6px">Real build: Uzbekistan and Kazakhstan, 2000 to 2023. Excerpt of the actual validation report.</figcaption></figure>
-    </div>
-    <div class="wtxt">
-      <div class="ph-h"><span class="icon sm i-pipe"><svg class="ic" aria-hidden="true"><use href="#i-pipe"/></svg></span><div><span class="nm">Econ data pipeline</span><br><span class="tag t-pub">Public on GitHub · Python, R, Claude API</span></div></div>
-      <h3>Plain English in, checked data out</h3>
-      <ul class="fl">
-        <li><span class="fi"><svg class="ic" aria-hidden="true"><use href="#i-calc"/></svg></span><div><b>Never writes a number</b><span>Claude only picks indicator codes from 6 public sources, and you approve them; Python copies every value.</span></div></li>
-        <li><span class="fi"><svg class="ic" aria-hidden="true"><use href="#i-fp"/></svg></span><div><b>Same inputs, same outputs</b><span>Raw files are fingerprinted and cached, so rebuilds are byte-identical.</span></div></li>
-        <li><span class="fi"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg></span><div><b>Used by others</b><span>At least 2 Harvard student teams, since October 2026.</span></div></li>
-      </ul>
-      <h4>Every build checks itself</h4>
-      <ul class="fl">
-        <li><span class="fi"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span><div><b>Checked against the source</b><span>Known values are checked against the source files; any error stops the build.</span></div></li>
-        <li><span class="fi"><svg class="ic" aria-hidden="true"><use href="#i-bar"/></svg></span><div><b>Economics built in</b><span>Growth accounting computes TFP growth as a Solow residual.</span></div></li>
-        <li><span class="fi"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg></span><div><b>Reproducible in R</b><span>R scripts reload the panel and recheck every table.</span></div></li>
-      </ul>
-      <a class="plink" href="https://github.com/sadievj97/econ-data-pipeline" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-code"/></svg>View the code on GitHub</a>
-    </div>
-  </article>
-  <article class="wide flip" id="agent">
-    <div class="shots">
-      <button class="zoom" type="button" data-full="img/job-agent.webp" aria-label="Enlarge the review queue" data-cap="Review queue: each application waits for my approval. Company names blurred."><img src="img/job-agent.webp" alt="Job-search agent review queue: four applications waiting for approval, company names blurred" width="1600" height="673" loading="lazy"></button>
-      <p class="cap">Review queue: each application waits for my approval. Company names blurred.</p>
-    </div>
-    <div class="wtxt">
-      <div class="ph-h"><span class="icon sm i-agent"><svg class="ic" aria-hidden="true"><use href="#i-brief"/></svg></span><div><span class="nm">Job-search agent</span><br><span class="tag t-pub">Public on GitHub · Python</span></div></div>
-      <h3>The agent prepares, I approve</h3>
-      <ul class="fl">
-        <li><span class="fi"><svg class="ic" aria-hidden="true"><use href="#i-gear"/></svg></span><div><b>Every morning</b><span>Scores new postings and tailors my resume, each line fact-checked.</span></div></li>
-        <li><span class="fi"><svg class="ic" aria-hidden="true"><use href="#i-ucheck"/></svg></span><div><b>I stay in charge</b><span>Dry-run and review modes, approval gates and a one-command pause.</span></div></li>
-        <li><span class="fi"><svg class="ic" aria-hidden="true"><use href="#i-flag"/></svg></span><div><b>It knows its limits</b><span>Flags questions only I should answer; reads email read-only; never resubmits.</span></div></li>
-      </ul>
-      <a class="plink" href="https://github.com/sadievj97/nyc-startup-applier" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-code"/></svg>View the code on GitHub</a>
-    </div>
-  </article>
-</section>
-
-<section aria-labelledby="big-h">
-  <div class="gh"><h2 id="big-h">Big projects</h2><p class="sub">Two live websites, both built with Claude Code.</p></div>
+<section aria-labelledby="prod-h">
+  <div class="gh"><p class="kicker">01 · Product thinking · user experience · implementation</p><h2 id="prod-h">Products and digital solutions</h2><p class="sub">Two live websites and three apps for my phone and watch.</p></div>
   <article class="wide" id="edtrain">
     <div class="shots layered">
       <button class="zoom back" type="button" data-full="img/edtrain-home.webp" aria-label="Enlarge the EdTrain home page"><img src="img/edtrain-home.webp" alt="EdTrain home page: courses by Harvard professors, alumni and students in Uzbek, English and Russian" width="1566" height="1037" loading="lazy"></button>
@@ -507,12 +433,11 @@ button[disabled]{opacity:.6;cursor:progress}
     <div class="wtxt">
       <div class="ph-h"><span class="icon sm i-ed"><svg class="ic" aria-hidden="true"><use href="#i-cap"/></svg></span><div><span class="nm">EdTrain</span><br><span class="tag t-live">Live since October 2026 · edtraingroup.com</span></div></div>
       <h3>A course platform, payments included</h3>
-      <ul class="fl">
-        <li><span class="fi"><svg class="ic" aria-hidden="true"><use href="#i-pen"/></svg></span><div><b>Course builder</b><span>Write lessons, preview them as a student, then publish.</span></div></li>
-        <li><span class="fi"><svg class="ic" aria-hidden="true"><use href="#i-card"/></svg></span><div><b>Payments</b><span>Students pay in soums through Payme, Click and Uzum.</span></div></li>
-        <li><span class="fi"><svg class="ic" aria-hidden="true"><use href="#i-lang"/></svg></span><div><b>Three languages</b><span>The whole site in Uzbek, Russian and English.</span></div></li>
+      <ul class="fl psi">
+        <li class="p-pr"><span class="fi"><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg></span><div><b>Problem</b><span>Course creators often need three tools: a course builder such as Articulate 360, a course site and a payment service.</span></div></li>
+        <li class="p-so"><span class="fi"><svg class="ic" aria-hidden="true"><use href="#i-bulb"/></svg></span><div><b>Solution</b><span>One platform: write lessons, preview them as a student and publish, with payments in soums through Payme, Click and Uzum.</span></div></li>
+        <li class="p-im"><span class="fi"><svg class="ic" aria-hidden="true"><use href="#i-trend"/></svg></span><div><b>Impact</b><span>One site does the work of three tools, live in Uzbek, Russian and English.</span></div></li>
       </ul>
-      <p class="note">Course creators often need three tools: a course builder such as Articulate 360, a course site and a payment service. EdTrain is all three.</p>
       <a class="plink" href="https://edtraingroup.com" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-ext"/></svg>Visit edtraingroup.com</a>
     </div>
   </article>
@@ -521,13 +446,156 @@ button[disabled]{opacity:.6;cursor:progress}
     <div class="wtxt">
       <div class="ph-h"><span class="icon sm i-trek"><svg class="ic" aria-hidden="true"><use href="#i-flag"/></svg></span><div><span class="nm">Uzbekistan Trek</span><br><span class="tag t-live">Live · uzbekistantrek.com</span></div></div>
       <h3>Two treks, 100 students</h3>
-      <ul class="fl">
-        <li><span class="fi"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg></span><div><b>Two treks</b><span>Harvard and MIT graduate students in 2025 and 2026; we met the President, ministers and the Senate Chairwoman.</span></div></li>
-        <li><span class="fi"><svg class="ic" aria-hidden="true"><use href="#i-card"/></svg></span><div><b>Built from scratch</b><span>The 8-day program, and as sole treasurer, $140K+ in payments and contracts.</span></div></li>
-        <li><span class="fi"><svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg></span><div><b>The website</b><span>Applications, trips and an ambassador program that opens the trek to other universities, built with Claude Code.</span></div></li>
-        <li><span class="fi"><svg class="ic" aria-hidden="true"><use href="#i-trend"/></svg></span><div><b>What is next</b><span>Ambassadors bring their own classmates; the 2027 trek is in March.</span></div></li>
+      <ul class="fl psi">
+        <li class="p-pr"><span class="fi"><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg></span><div><b>Problem</b><span>Bringing Harvard and MIT graduate students to Uzbekistan meant building everything from scratch: the program, the contracts, the payments and the applications.</span></div></li>
+        <li class="p-so"><span class="fi"><svg class="ic" aria-hidden="true"><use href="#i-bulb"/></svg></span><div><b>Solution</b><span>I built the 8-day program, handled $140K+ in payments and contracts as sole treasurer, and built the website for applications and ambassadors with Claude Code.</span></div></li>
+        <li class="p-im"><span class="fi"><svg class="ic" aria-hidden="true"><use href="#i-trend"/></svg></span><div><b>Impact</b><span>100 students over two treks, in 2025 and 2026; we met the President, ministers and the Senate Chairwoman. The 2027 trek, in March, is open to other universities through ambassadors.</span></div></li>
       </ul>
       <a class="plink" href="https://uzbekistantrek.com" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-ext"/></svg>Visit uzbekistantrek.com</a>
+    </div>
+  </article>
+  <div class="phones">
+    <article class="pc pc-x" id="wristflip">
+      <div class="ph"><div class="duo"><button class="zoom" type="button" data-full="img/wristflip.webp" aria-label="Enlarge the WristFlip phone screen" data-cap="Screen drawn from the app's layout code."><img src="img/wristflip.webp" alt="WristFlip phone screen: page tapping on, the watch app found on Galaxy Watch8, and the last action, Next page from a watch flick" width="640" height="1274" loading="lazy"></button><img class="w" src="img/wristflip-watch.webp" alt="WristFlip watch screen: tap the left side to go back or the right side to go forward, with Phone ready at the top and Flick on at the bottom" width="420" height="670" loading="lazy"></div><p class="cap">Screens drawn from the app's layout code.</p></div>
+      <div class="ptxt">
+        <div class="ph-h"><span class="icon sm i-flip"><svg class="ic" aria-hidden="true"><use href="#i-watch"/></svg></span><div><span class="nm">WristFlip</span><br><span class="tag t-priv">Private · demo on request · Java</span></div></div>
+        <h3>My watch turns the page</h3>
+        <ul class="fl psi">
+          <li class="p-pr"><span class="fi"><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg></span><div><b>Problem</b><span>Reading on a phone means tapping the screen for every page.</span></div></li>
+          <li class="p-so"><span class="fi"><svg class="ic" aria-hidden="true"><use href="#i-bulb"/></svg></span><div><b>Solution</b><span>A wrist flick, a turn of the bezel or a tap on the watch turns the page, forward or back. It works only inside reading apps, never on the lock screen, and has no internet access.</span></div></li>
+          <li class="p-im"><span class="fi"><svg class="ic" aria-hidden="true"><use href="#i-trend"/></svg></span><div><b>Impact</b><span>Pages turn without touching the phone, and ordinary movement is ignored: tested on 21 simulated motions, checking the time, fidgeting and bumps do not turn the page.</span></div></li>
+        </ul>
+        <p class="note">Where it could go next: anywhere hands are busy. A cook following a recipe, a musician turning sheet music, a mechanic reading a manual in gloves, or someone with arthritis or a tremor who finds tapping a screen hard.</p>
+      </div>
+      <figure class="flipdemo">
+        <div class="fd-stage">
+          <div class="fd-phone"><video muted loop playsinline disablepictureinpicture disableremoteplayback preload="none" poster="img/wristflip-flip.webp" width="360" height="708" aria-label="Screen recording: e-book pages turning forward and back, on a loop"><source src="img/wristflip-flip.mp4" type="video/mp4"><source src="img/wristflip-flip.webm" type="video/webm"></video><button class="fd-play" type="button" aria-label="Play the page-turn loop"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor" stroke="none"/></svg></button></div>
+          <div class="fd-wrist" aria-hidden="true">
+            <img class="fd-pose fd-p0" src="img/wristflip-hand.webp" alt="" width="360" height="807">
+            <img class="fd-pose fd-p-l" src="img/wristflip-hand-ccw.webp" alt="" width="360" height="807">
+            <img class="fd-pose fd-p-r" src="img/wristflip-hand-cw.webp" alt="" width="360" height="807">
+            <svg class="fd-face" viewBox="0 0 711 1593">
+              <path class="fd-hl-l" d="M255.5 869 A129.5 153 0 0 0 255.5 1175 Z" fill="#0F5C63" opacity="0"/>
+              <path class="fd-hl-r" d="M453.5 869 A129.5 153 0 0 1 453.5 1175 Z" fill="#0F5C63" opacity="0"/>
+              <path class="fd-cv fd-cv-l" d="M213 979 L182 1019.5 L213 1060"/>
+              <path class="fd-cv fd-cv-r" d="M497 980 L527 1020 L497 1060"/>
+            </svg>
+            <svg class="fd-turn" viewBox="0 0 711 1593">
+              <g class="fd-mo-l" opacity="0"><path d="M602 1280 A247 52 0 0 1 108 1280"/><path d="M146 1248 L106 1280 L130 1324"/></g>
+              <g class="fd-mo-r" opacity="0"><path d="M108 1280 A247 52 0 0 0 602 1280"/><path d="M564 1248 L604 1280 L580 1324"/></g>
+            </svg>
+          </div>
+        </div>
+        <figcaption class="cap">Screen recording, on a loop: pages turning forward and back. The wrist is a drawing.</figcaption>
+      </figure>
+    </article>
+    <article class="pc" id="dale">
+      <div class="ph">
+        <div class="car" data-car>
+          <div class="car-track" tabindex="0" role="group" aria-label="¡Dale! screens, four in all: use the arrow keys or the buttons below">
+            <button class="zoom" type="button" data-full="img/dale.webp" data-cap="Home: a 43-day streak and 359 words known" aria-label="Enlarge the ¡Dale! home screen"><img src="img/dale.webp" alt="¡Dale! home screen on Friday 11 December: 42 of 60 XP today, a 43-day streak, 359 words known, level A2, and the next word round of 97 reviews and 5 new words" width="640" height="1135" loading="lazy"></button>
+            <button class="zoom" type="button" data-full="img/dale-round.webp" data-cap="After a round: when each word comes back" aria-label="Enlarge the round summary"><img src="img/dale-round.webp" alt="Round summary: 12 words, 10 of 12 right on the first try, 26 XP, and when each word comes back, from tomorrow for a missed word to 131 days for a known one" width="640" height="1135" loading="lazy"></button>
+            <button class="zoom" type="button" data-full="img/dale-grammar.webp" data-cap="Grammar: a score for every topic" aria-label="Enlarge the grammar page"><img src="img/dale-grammar.webp" alt="Grammar page: topics in the course's order, from gender and articles to hay, each with a score" width="640" height="1135" loading="lazy"></button>
+            <button class="zoom" type="button" data-full="img/dale-listen.webp" data-cap="Listen: stories Claude writes at my level" aria-label="Enlarge the listen page"><img src="img/dale-listen.webp" alt="Listen page: hands-free audio, dictation and short stories that Claude writes at my level, set in Mexico City" width="640" height="1135" loading="lazy"></button>
+          </div>
+          <div class="car-nav"><button class="car-btn" type="button" data-dir="-1" aria-label="Previous screen"><svg class="ic" aria-hidden="true"><use href="#i-arrow-l"/></svg></button><span class="car-dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span><button class="car-btn" type="button" data-dir="1" aria-label="Next screen"><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
+          <p class="cap car-cap" aria-live="polite">Home: a 43-day streak and 359 words known</p>
+        </div>
+      </div>
+      <div class="ptxt">
+        <div class="ph-h"><span class="icon sm i-logo"><img src="img/dale-icon.webp" alt="" width="128" height="128"></span><div><span class="nm">¡Dale!</span><br><span class="tag t-priv">Private · demo on request</span></div></div>
+        <h3>A Spanish tutor built on habit</h3>
+        <ul class="fl psi">
+          <li class="p-pr"><span class="fi"><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg></span><div><b>Problem</b><span>Spanish sticks only with daily practice and review of the words I keep missing.</span></div></li>
+          <li class="p-so"><span class="fi"><svg class="ic" aria-hidden="true"><use href="#i-bulb"/></svg></span><div><b>Solution</b><span>A daily plan of word rounds, lessons, grammar drills, listening and chat. A missed word comes back the next day and a known one months later; Claude writes short audio stories at my level.</span></div></li>
+          <li class="p-im"><span class="fi"><svg class="ic" aria-hidden="true"><use href="#i-trend"/></svg></span><div><b>Impact</b><span>Built to take a learner from zero to B2, with AI in every step of the learning. Coming to Google Play and the App Store.</span></div></li>
+        </ul>
+      </div>
+    </article>
+    <article class="pc" id="cutcoach">
+      <div class="ph"><div class="duo"><button class="zoom" type="button" data-full="img/cutcoach.webp" aria-label="Enlarge the CutCoach phone screenshot" data-cap="Sleep details blurred."><img src="img/cutcoach.webp" alt="CutCoach evening screen: steps to go, two suggested progressions and the chosen session, Strength A" width="640" height="1261" loading="lazy"></button><img class="w" src="img/watch.webp" alt="CutCoach watch screen: a pull-up set with a target of 8 reps" width="420" height="670" loading="lazy"></div><p class="cap">Sleep details blurred. Watch screen drawn from the app's layout code.</p></div>
+      <div class="ptxt">
+        <div class="ph-h"><span class="icon sm i-cut"><svg class="ic" aria-hidden="true"><use href="#i-dumbbell"/></svg></span><div><span class="nm">CutCoach</span><br><span class="tag t-pub">Public on GitHub · Kotlin · 215 tests</span></div></div>
+        <h3>Claude suggests, the rules decide</h3>
+        <ul class="fl psi">
+          <li class="p-pr"><span class="fi"><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg></span><div><b>Problem</b><span>A fixed training plan ignores how I slept and recovered.</span></div></li>
+          <li class="p-so"><span class="fi"><svg class="ic" aria-hidden="true"><use href="#i-bulb"/></svg></span><div><b>Solution</b><span>Reads sleep, heart rate and steps from my Galaxy Watch, with the data kept on the phone. A rules engine runs the 24-week plan, Claude only suggests, and a watch app runs each workout.</span></div></li>
+          <li class="p-im"><span class="fi"><svg class="ic" aria-hidden="true"><use href="#i-trend"/></svg></span><div><b>Impact</b><span>My workouts adapt to my health data, and no suggestion skips the rules.</span></div></li>
+        </ul>
+        <a class="plink" href="https://github.com/sadievj97/workout-app-public" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-code"/></svg>View the code on GitHub</a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section aria-labelledby="data-h">
+  <div class="gh"><p class="kicker">02 · Quantitative reasoning · reproducibility · rigor</p><h2 id="data-h">Data and analytical systems</h2><p class="sub">A public Python and R project, with a check at every step.</p></div>
+  <article class="wide" id="pipeline">
+    <div class="shots">
+      <figure style="margin:0"><button class="zoom" type="button" data-full="img/pipeline-build.webp" aria-label="Enlarge the Review and build tab" data-cap="The Review and build tab: five data specs, three built and passed validation."><img src="img/pipeline-build.webp" alt="Econ data pipeline Review and build tab listing five data specs and their build status" width="1002" height="464" loading="lazy"></button><figcaption class="cap" style="margin-top:6px">The Review and build tab: five data specs, three built and passed validation.</figcaption></figure>
+      <figure style="margin:0"><button class="zoom" type="button" data-full="img/pipeline-check.webp" aria-label="Enlarge the validation report" data-cap="Excerpt of the actual validation report and growth accounting files."><img src="img/pipeline-check.webp" alt="Validation report for Uzbekistan and Kazakhstan, 2000 to 2023: known values match the source, plus a growth accounting table" width="1026" height="564" loading="lazy"></button><figcaption class="cap" style="margin-top:6px">Real build: Uzbekistan and Kazakhstan, 2000 to 2023. Excerpt of the actual validation report.</figcaption></figure>
+    </div>
+    <div class="wtxt">
+      <div class="ph-h"><span class="icon sm i-pipe"><svg class="ic" aria-hidden="true"><use href="#i-pipe"/></svg></span><div><span class="nm">Econ data pipeline</span><br><span class="tag t-pub">Public on GitHub · Python, R, Claude API</span></div></div>
+      <h3>Plain English in, checked data out</h3>
+      <ul class="fl psi">
+        <li class="p-pr"><span class="fi"><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg></span><div><b>Problem</b><span>Collecting economic data by hand is repetitive and error-prone.</span></div></li>
+        <li class="p-so"><span class="fi"><svg class="ic" aria-hidden="true"><use href="#i-bulb"/></svg></span><div><b>Solution</b><span>Claude reads a plain-English request and only picks indicator codes from 6 public sources; you approve them, Python copies every value and R rechecks every table.</span></div></li>
+        <li class="p-im"><span class="fi"><svg class="ic" aria-hidden="true"><use href="#i-trend"/></svg></span><div><b>Impact</b><span>Reproducible, validated datasets, used by at least 2 Harvard student teams since October 2026.</span></div></li>
+      </ul>
+      <h4>Every build checks itself</h4>
+      <ul class="fl">
+        <li><span class="fi"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span><div><b>Checked against the source</b><span>Known values are checked against the source files; any error stops the build.</span></div></li>
+        <li><span class="fi"><svg class="ic" aria-hidden="true"><use href="#i-fp"/></svg></span><div><b>Same inputs, same outputs</b><span>Raw files are fingerprinted and cached, so rebuilds are byte-identical.</span></div></li>
+        <li><span class="fi"><svg class="ic" aria-hidden="true"><use href="#i-bar"/></svg></span><div><b>Economics built in</b><span>Growth accounting computes TFP growth as a Solow residual.</span></div></li>
+      </ul>
+      <a class="plink" href="https://github.com/sadievj97/econ-data-pipeline" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-code"/></svg>View the code on GitHub</a>
+    </div>
+  </article>
+</section>
+
+<section aria-labelledby="ai-h">
+  <div class="gh"><p class="kicker">03 · Process improvement · automation · responsible AI</p><h2 id="ai-h">AI and workflow automation</h2><p class="sub">Two Telegram bots and an agent take the repetitive work; I make the calls.</p></div>
+  <div class="phones">
+    <article class="pc" id="briefing">
+      <div class="ph"><button class="zoom" type="button" data-full="img/briefing.webp" aria-label="Enlarge the morning briefing screenshot" data-cap="Personal details blurred."><img src="img/briefing.webp" alt="Morning briefing in Telegram: calendar, email triage, tagged messages and news, with personal details blurred" width="640" height="1265" loading="lazy"></button><p class="cap">Personal details blurred.</p></div>
+      <div class="ptxt">
+        <div class="ph-h"><span class="icon sm i-brief"><svg class="ic" aria-hidden="true"><use href="#i-sun"/></svg></span><div><span class="nm">Morning briefing</span><br><span class="tag t-tg">Daily · Telegram bot</span></div></div>
+        <h3>My inbox, triaged every morning</h3>
+        <ul class="fl psi">
+          <li class="p-pr"><span class="fi"><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg></span><div><b>Problem</b><span>What needs my attention is spread across a calendar, an inbox, Teams, Slack and LinkedIn.</span></div></li>
+          <li class="p-so"><span class="fi"><svg class="ic" aria-hidden="true"><use href="#i-bulb"/></svg></span><div><b>Solution</b><span>A Telegram bot sends one message each morning: today's events, the emails that need action and what to do, my mentions in one place, and top stories with their sources.</span></div></li>
+          <li class="p-im"><span class="fi"><svg class="ic" aria-hidden="true"><use href="#i-trend"/></svg></span><div><b>Impact</b><span>One message to read instead of five apps to check.</span></div></li>
+        </ul>
+      </div>
+    </article>
+    <article class="pc" id="radar">
+      <div class="ph"><button class="zoom" type="button" data-full="img/radar.webp" aria-label="Enlarge the startup radar screenshot"><img src="img/radar.webp" alt="Startup radar in Telegram: AI funding rounds and acquisitions, each with a source link" width="640" height="1265" loading="lazy"></button></div>
+      <div class="ptxt">
+        <div class="ph-h"><span class="icon sm i-radar"><svg class="ic" aria-hidden="true"><use href="#i-radar"/></svg></span><div><span class="nm">Startup radar</span><br><span class="tag t-tg">Scheduled · Telegram bot</span></div></div>
+        <h3>AI deals, each with its source</h3>
+        <ul class="fl psi">
+          <li class="p-pr"><span class="fi"><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg></span><div><b>Problem</b><span>Following AI funding rounds and acquisitions means reading many sources, and some reports cannot be checked.</span></div></li>
+          <li class="p-so"><span class="fi"><svg class="ic" aria-hidden="true"><use href="#i-bulb"/></svg></span><div><b>Solution</b><span>A scheduled Telegram bot collects AI deals, links each one to its source and leaves out what it cannot verify. A second feed suggests startup ideas for the US and Central Asia.</span></div></li>
+          <li class="p-im"><span class="fi"><svg class="ic" aria-hidden="true"><use href="#i-trend"/></svg></span><div><b>Impact</b><span>Every deal I read has a source, and gaps are named, not filled.</span></div></li>
+        </ul>
+      </div>
+    </article>
+  </div>
+  <article class="wide flip" id="agent">
+    <div class="shots">
+      <button class="zoom" type="button" data-full="img/job-agent.webp" aria-label="Enlarge the review queue" data-cap="Review queue: each application waits for my approval. Company names blurred."><img src="img/job-agent.webp" alt="Job-search agent review queue: four applications waiting for approval, company names blurred" width="1600" height="673" loading="lazy"></button>
+      <p class="cap">Review queue: each application waits for my approval. Company names blurred.</p>
+    </div>
+    <div class="wtxt">
+      <div class="ph-h"><span class="icon sm i-agent"><svg class="ic" aria-hidden="true"><use href="#i-brief"/></svg></span><div><span class="nm">Job-search agent</span><br><span class="tag t-pub">Public on GitHub · Python</span></div></div>
+      <h3>The agent prepares, I approve</h3>
+      <ul class="fl psi">
+        <li class="p-pr"><span class="fi"><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg></span><div><b>Problem</b><span>Job hunting means reading postings, judging fit and tailoring a resume, over and over.</span></div></li>
+        <li class="p-so"><span class="fi"><svg class="ic" aria-hidden="true"><use href="#i-bulb"/></svg></span><div><b>Solution</b><span>Every morning it scores new postings and tailors my resume, each line fact-checked. Dry runs, approval gates and a one-command pause keep me in charge, and it flags questions only I should answer.</span></div></li>
+        <li class="p-im"><span class="fi"><svg class="ic" aria-hidden="true"><use href="#i-trend"/></svg></span><div><b>Impact</b><span>Applications arrive ready for review, and nothing goes out without my approval.</span></div></li>
+      </ul>
+      <a class="plink" href="https://github.com/sadievj97/nyc-startup-applier" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-code"/></svg>View the code on GitHub</a>
     </div>
   </article>
 </section>
@@ -547,19 +615,19 @@ button[disabled]{opacity:.6;cursor:progress}
     <img class="pic" src="img/me.jpg" alt="Jakhongir Sadiev in an orange fleece, sitting on a bench" width="600" height="695" loading="lazy">
     <div>
       <h2 id="about-h">Who builds them</h2>
-      <p style="margin-top:14px">I am Jakhongir Sadiev, a Harvard master's in economics graduate in New York. I work where strategy, operations and AI meet: I size the market and price the product, model the messy data, and then build the tool that takes over the repetitive part.</p>
+      <p style="margin-top:14px">I am Jakhongir Sadiev, a Harvard master's in economics graduate in New York. I work at the intersection of strategy, economics and technology. I approach problems analytically, understand the operational realities behind them and build practical solutions that deliver results.</p>
       <p class="slope">I may not start with the highest intercept, but I bring the steepest slope.</p>
-      <div class="metrics">
-        <div class="metric"><div class="n">9</div><div class="l">builds with Claude Code</div></div>
-        <div class="metric"><div class="n">24,000</div><div class="l">students in a city's new school map</div></div>
-        <div class="metric"><div class="n">US$9.9B</div><div class="l">World Bank portfolio reviewed</div></div>
-        <div class="metric"><div class="n">$1.7M</div><div class="l">UN program run end to end</div></div>
-      </div>
       <div class="stack" aria-label="Tools">
         <span class="chip">R <i>advanced</i></span><span class="chip">Excel <i>advanced</i></span><span class="chip">ArcGIS Pro <i>advanced</i></span><span class="chip">PowerPoint <i>advanced</i></span><span class="chip">Python <i>intermediate</i></span><span class="chip">Stata <i>intermediate</i></span><span class="chip">Claude Code <i>daily</i></span><span class="chip">Claude API <i>in builds</i></span>
       </div>
     </div>
   </div>
+  <h3 class="st-h">How I got here</h3>
+  <ol class="story">
+    <li><span class="st-k">1 · Foundation</span><b>Economics and policy</b><span>Harvard, the World Bank, the United Nations (FAO) and quantitative research taught me how complex economic and operational problems work.</span></li>
+    <li><span class="st-k">2 · Development</span><b>Strategy and execution</b><span>Consulting, AI strategy and project management: market sizing, pricing and operational improvements.</span></li>
+    <li><span class="st-k">3 · Differentiator</span><b>Building and implementation</b><span>Using AI and technology to turn analysis and ideas into working products.</span></li>
+  </ol>
 </section>
 
 <section id="experience" aria-labelledby="exp-h">
@@ -568,7 +636,7 @@ button[disabled]{opacity:.6;cursor:progress}
     <article class="rel"><div class="badge" style="background:#0E7C66">DR</div><div><h3>Consultant</h3><div class="org">Dillinger Research and Applied Data · Boston, MA</div><p class="hi">Redrew a city's school map in ArcGIS Pro for 24,000 students and 45 schools, with a student-level model checked by an independent Python re-run. Built the transition plan, which moves 39% fewer students than a full switch and leaves no school over capacity. Shaped the city's 15 to 25 year school plan with population-growth scenarios and student forecasts for 4,000+ planned homes.</p></div><div class="ver">2026 to now</div></article>
     <article class="rel"><div class="badge" style="background:#7A4A8C">H</div><div><h3>Master's in economics, then teaching</h3><div class="org">Harvard University · Econometrics and Quantitative Economics</div><p class="hi">Teaching Assistant for Central Asia in Global Politics and Teaching Fellow for Behavioral Economics: managed a class of 75 students, taught them and graded their work. Also online TA for 85+ students in the HKS Public Leadership Credential, and GIS Research Assistant at the Center for International Development.</p></div><div class="ver">2024 to now</div></article>
     <article class="rel"><div class="badge" style="background:#5A3FD6">AF</div><div><h3>AI Strategy Fellow</h3><div class="org">The Agency Fund · Nairobi, Kenya; Boston, MA</div><p class="hi">Helped deploy an AI tool for evidence-based policy, now in a grant-funded pilot in Pakistan: mapped 5 development banks and key nonprofits (around 300 teams), drafted 4 pricing models and onboarded the full-time go-to-market hire.</p></div><div class="ver">2025</div></article>
-    <article class="rel"><div class="badge" style="background:#1F5FA8">WB</div><div><h3>Intern → Consultant</h3><div class="org">World Bank · Washington, DC</div><p class="hi">Informed the Bank's new sugar financing strategy: co-authored a Bank-wide review that screened 1,000+ documents and labeled 50 projects worth US$9.9B. Helped shape the financing of Costa Rica's $120M agriculture program with a government pitch on results-based disbursement.</p></div><div class="ver">2023 to 2024</div></article>
+    <article class="rel"><div class="badge" style="background:#1F5FA8">WB</div><div><h3>Intern → Consultant</h3><div class="org">World Bank · Washington, DC</div><p class="hi">Informed the Bank's new sugar financing strategy: co-authored a Bank-wide portfolio review that screened 1,000+ documents across 15 departments and labeled 50 projects by their effect on sugar supply and demand. Helped shape the financing of Costa Rica's $120M agriculture program with a government pitch on results-based disbursement.</p></div><div class="ver">2023 to 2024</div></article>
     <article class="rel"><div class="badge" style="background:#2A7FC1">UN</div><div><h3>Project Assistant → Acting Project Manager</h3><div class="org">United Nations (FAO) · Uzbekistan</div><p class="hi">Managed a $1.7M smart-farming program that raised 40 farmers' yields 90 to 140%, against a 20% target. When the war in Ukraine stranded $52K of greenhouse covers, found a new supplier in 2 days and kept both seasons on track.</p></div><div class="ver">2021 to 2022</div></article>
   </div>
   <h3 class="edu-h">Education</h3>
@@ -593,8 +661,8 @@ button[disabled]{opacity:.6;cursor:progress}
 <section id="talk" aria-labelledby="talk-h" style="border-top:0;padding-top:8px">
   <div class="contact">
     <div>
-      <h2 id="talk-h">Want a demo?</h2>
-      <p>Any build, live, in 15 minutes. Anything you type in this box goes straight to my phone.</p>
+      <h2 id="talk-h">Interested in working together?</h2>
+      <p>I am open to opportunities in strategy, consulting, AI and technology-driven problem-solving. Email me or connect with me on LinkedIn.</p>
       <div class="acts">
         <span class="addr" id="mail">sadievj@gmail.com</span>
         <a class="btn" href="https://www.linkedin.com/in/sadievj" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-link"/></svg>LinkedIn</a>
@@ -602,18 +670,22 @@ button[disabled]{opacity:.6;cursor:progress}
         <a class="btn pdf-only" href="Portfolio_JakhongirSadiev.pdf" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-down"/></svg>Portfolio PDF</a>
       </div>
     </div>
-    <form class="composer" data-contact novalidate aria-label="Send Jakhongir a message">
-      <div class="cm-head"><img class="cm-av" src="img/me.jpg" alt="" width="40" height="40"><div><b>Jakhongir Sadiev</b><span class="cm-sub"><span class="dot" aria-hidden="true"></span>Messages reach my phone</span></div></div>
-      <div class="cm-thread" aria-live="polite"></div>
-      <label class="sr" for="st-msg">Message</label>
-      <textarea id="st-msg" name="message" rows="4" maxlength="2000" placeholder="Hi Jakhongir, could you demo the econ data pipeline for our team?"></textarea>
-      <div class="cm-row">
-        <label class="sr" for="st-name">Your name</label><input id="st-name" name="name" type="text" maxlength="100" placeholder="Your name" autocomplete="name">
-        <label class="sr" for="st-contact">Email or LinkedIn</label><input id="st-contact" name="contact" type="text" maxlength="200" placeholder="Email or LinkedIn, so I can reply" autocomplete="email">
-      </div>
-      <input class="hp" id="st-web" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <div class="cm-foot"><span class="f-status" role="status"></span><span class="f-count">0 / 2000</span><button type="submit" class="btn primary"><svg class="ic" aria-hidden="true"><use href="#i-send"/></svg>Send</button></div>
-    </form>
+    <div class="demo">
+      <h3>Want a demo?</h3>
+      <p>Any build, live, in 15 minutes. Anything you type in this box goes straight to my phone.</p>
+      <form class="composer" data-contact novalidate aria-label="Send Jakhongir a message">
+        <div class="cm-head"><img class="cm-av" src="img/me.jpg" alt="" width="40" height="40"><div><b>Jakhongir Sadiev</b><span class="cm-sub"><span class="dot" aria-hidden="true"></span>Messages reach my phone</span></div></div>
+        <div class="cm-thread" aria-live="polite"></div>
+        <label class="sr" for="st-msg">Message</label>
+        <textarea id="st-msg" name="message" rows="4" maxlength="2000" placeholder="Hi Jakhongir, could you demo the econ data pipeline for our team?"></textarea>
+        <div class="cm-row">
+          <label class="sr" for="st-name">Your name</label><input id="st-name" name="name" type="text" maxlength="100" placeholder="Your name" autocomplete="name">
+          <label class="sr" for="st-contact">Email or LinkedIn</label><input id="st-contact" name="contact" type="text" maxlength="200" placeholder="Email or LinkedIn, so I can reply" autocomplete="email">
+        </div>
+        <input class="hp" id="st-web" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="cm-foot"><span class="f-status" role="status"></span><span class="f-count">0 / 2000</span><button type="submit" class="btn primary"><svg class="ic" aria-hidden="true"><use href="#i-send"/></svg>Send</button></div>
+      </form>
+    </div>
   </div>
 </section>
 <footer><span>Last update: December 2026</span><span>New York, NY</span><a href="https://github.com/sadievj97" target="_blank" rel="noopener">github.com/sadievj97</a></footer>
@@ -624,12 +696,13 @@ button[disabled]{opacity:.6;cursor:progress}
 <script>
 (function(){
   var fd = document.querySelector('.flipdemo'); if (!fd) return;
-  var v = fd.querySelector('video'), arm = fd.querySelector('.fd-arm'), btn = fd.querySelector('.fd-play');
+  var v = fd.querySelector('video'), p0 = fd.querySelector('.fd-p0'), btn = fd.querySelector('.fd-play');
   var side = { '-1': 'l', '1': 'r' }, el = {};
-  ['hl', 'mo', 'cv'].forEach(function(k){ el[k] = { '-1': fd.querySelector('.fd-' + k + '-l'), '1': fd.querySelector('.fd-' + k + '-r') }; });
+  ['hl', 'mo', 'cv', 'p'].forEach(function(k){ el[k] = { '-1': fd.querySelector('.fd-' + k + '-l'), '1': fd.querySelector('.fd-' + k + '-r') }; });
   // Page turns in the loop: [second the page curl starts, 1 = forward, -1 = back]
   var TURNS = [[1.333, 1], [3.267, 1], [4.633, -1], [6.133, -1]];
-  var LEAD = 0.32, OUT = 0.12, HOLD = 0.06, BACK = 0.3, ANGLE = 12;
+  // a flick is a quick turn of the forearm and back, shown as the drawn poses, just before the page turns
+  var LEAD = 0.34, OUT = 0.12, HOLD = 0.1, BACK = 0.26;
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var raf = 0, visible = false, asked = false;
   v.muted = true;
@@ -645,14 +718,15 @@ button[disabled]{opacity:.6;cursor:progress}
     return { k: 0, d: 0 };
   }
   function draw(){
-    var p = pose(v.currentTime || 0);
-    arm.setAttribute('transform', 'rotate(' + (p.d * ANGLE * p.k).toFixed(2) + ' 100 290)');
+    var p = pose(v.currentTime || 0), r = Math.min(1, Math.max(0, (p.k - .35) / .3)), lit = Math.max(0, r * 2 - 1);
     [-1, 1].forEach(function(s){
-      var on = p.d === s ? p.k : 0;
-      el.hl[s].setAttribute('opacity', on.toFixed(2));
-      el.mo[s].setAttribute('opacity', on.toFixed(2));
-      el.cv[s].classList.toggle('on', on > .3);
+      var on = p.d === s ? r : 0;
+      el.p[s].style.opacity = on.toFixed(2);
+      el.hl[s].setAttribute('opacity', (p.d === s ? lit : 0).toFixed(2));
+      el.cv[s].classList.toggle('on', p.d === s && lit > .6);
+      el.mo[s].setAttribute('opacity', (p.d === s ? p.k : 0).toFixed(2));
     });
+    p0.style.opacity = r >= 1 ? '0' : '1';
   }
   function tick(){ draw(); raf = requestAnimationFrame(tick); }
   function play(){ var pr = v.play(); if (pr && pr.catch) pr.catch(function(){ fd.classList.add('paused'); }); }
@@ -666,6 +740,45 @@ button[disabled]{opacity:.6;cursor:progress}
   } else { visible = true; if (want()) play(); }
   document.addEventListener('visibilitychange', function(){ if (want()) play(); else v.pause(); });
 })();
+</script>
+<script>
+{
+  document.querySelectorAll('[data-car]').forEach(function(car){
+    const tr = car.querySelector('.car-track'), items = Array.from(tr.children);
+    const dots = Array.from(car.querySelectorAll('.car-dots i')), cap = car.querySelector('.car-cap');
+    const prev = car.querySelector('[data-dir="-1"]'), next = car.querySelector('[data-dir="1"]');
+    const smooth = !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    let cur = 0, t = 0;
+    function show(n){
+      cur = n;
+      dots.forEach(function(d, i){ d.classList.toggle('on', i === n); });
+      prev.disabled = n === 0; next.disabled = n === items.length - 1;
+      if (cap) cap.textContent = items[n].dataset.cap || '';
+    }
+    function go(n){
+      n = Math.max(0, Math.min(items.length - 1, n));
+      tr.scrollTo({ left: n * tr.clientWidth, behavior: smooth ? 'smooth' : 'auto' });
+      show(n);
+    }
+    prev.addEventListener('click', function(){ go(cur - 1); });
+    next.addEventListener('click', function(){ go(cur + 1); });
+    tr.addEventListener('keydown', function(e){
+      if (e.key === 'ArrowRight') { e.preventDefault(); go(cur + 1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1); }
+    });
+    tr.addEventListener('scroll', function(){
+      clearTimeout(t);
+      t = setTimeout(function(){ const n = Math.round(tr.scrollLeft / Math.max(1, tr.clientWidth)); if (n !== cur) show(n); }, 60);
+    }, { passive: true });
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(function(es){
+        if (es[0].isIntersecting) { tr.querySelectorAll('img').forEach(function(im){ im.loading = 'eager'; }); io.disconnect(); }
+      }, { rootMargin: '300px' });
+      io.observe(car);
+    }
+    show(0);
+  });
+}
 </script>
 <script>
 {
