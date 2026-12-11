@@ -176,6 +176,7 @@ h2{font-family:var(--display);font-weight:700;font-size:clamp(28px,3.8vw,40px);l
 .fd-turn g{fill:none;stroke:var(--accent);stroke-width:14;stroke-linecap:round;stroke-linejoin:round}
 .wide{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:30px;align-items:center;padding:24px;border-radius:22px;background:var(--surface);border:1px solid var(--line);margin-top:16px}
 .wide.flip .shots{order:2}
+@media (min-width:861px){#agent{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)}}
 .shots{display:grid;gap:12px;min-width:0}
 .shots .zoom img{border-radius:12px;border:1px solid var(--line)}
 .layered{position:relative;padding-bottom:20%}
@@ -287,6 +288,7 @@ dialog.lb p{color:#F3F4F7;text-align:center;font-size:14px;margin:12px auto 0;ma
 @media (max-width:600px){.pc.pc-x{grid-template-columns:1fr}.groups,.glance{grid-template-columns:1fr}.g-prod{grid-row:auto}}
 @media (prefers-reduced-motion:reduce){.dot,.fan .f3{animation:none}.app{transition:none}html{scroll-behavior:auto}}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+.ghmark{display:block;flex:none;width:18px;height:18px;background:var(--ink);-webkit-mask:url(img/github.webp) center/contain no-repeat;mask:url(img/github.webp) center/contain no-repeat}.plink .ghmark{width:16px;height:16px}@media (forced-colors:active){.ghmark{forced-color-adjust:none;background:CanvasText}}
 
 .hp{position:absolute!important;left:-10000px!important;top:auto;width:1px;height:1px;overflow:hidden}
 .sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
@@ -389,7 +391,8 @@ button[disabled]{opacity:.6;cursor:progress}
   <div class="act">
     <div class="cta">
       <a class="btn" href="https://www.linkedin.com/in/sadievj" target="_blank" rel="noopener"><img class="li" src="img/linkedin.webp" alt="" width="18" height="18">LinkedIn</a>
-      <a class="btn" href="https://github.com/sadievj97" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-code"/></svg>GitHub</a>
+      <a class="btn" href="https://github.com/sadievj97" target="_blank" rel="noopener"><span class="ghmark" aria-hidden="true"></span>GitHub</a>
+      <a class="btn" href="Resume_JakhongirSadiev.pdf" target="_blank" rel="noopener" download><svg class="ic" aria-hidden="true"><use href="#i-down"/></svg>Resume</a>
       <a class="btn primary" href="#builds"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg>See the projects</a>
       <a class="btn pdf-only" href="Portfolio_JakhongirSadiev.pdf" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-down"/></svg>Portfolio PDF</a>
       <button class="btn" type="button" data-copy="sadievj@gmail.com"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg><span>Copy email</span></button>
@@ -534,7 +537,7 @@ button[disabled]{opacity:.6;cursor:progress}
           <li class="p-so"><span class="fi"><svg class="ic" aria-hidden="true"><use href="#i-bulb"/></svg></span><div><b>Solution</b><span>Reads sleep, heart rate and steps from my Galaxy Watch, with the data kept on the phone. A rules engine runs the 24-week plan, Claude only suggests, and a watch app runs each workout.</span></div></li>
           <li class="p-im"><span class="fi"><svg class="ic" aria-hidden="true"><use href="#i-trend"/></svg></span><div><b>Impact</b><span>My workouts adapt to my health data with personal coaching, and the app could be set up for anyone around their health conditions, exercise preferences and muscle goals.</span></div></li>
         </ul>
-        <a class="plink" href="https://github.com/sadievj97/workout-app-public" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-code"/></svg>View the code on GitHub</a>
+        <a class="plink" href="https://github.com/sadievj97/workout-app-public" target="_blank" rel="noopener"><span class="ghmark" aria-hidden="true"></span>View the code on GitHub</a>
       </div>
     </article>
   </div>
@@ -561,7 +564,7 @@ button[disabled]{opacity:.6;cursor:progress}
         <li><span class="fi"><svg class="ic" aria-hidden="true"><use href="#i-fp"/></svg></span><div><b>Same inputs, same outputs</b><span>Raw files are fingerprinted and cached, so rebuilds are byte-identical.</span></div></li>
         <li><span class="fi"><svg class="ic" aria-hidden="true"><use href="#i-bar"/></svg></span><div><b>Economics built in</b><span>Growth accounting computes TFP growth as a Solow residual.</span></div></li>
       </ul>
-      <a class="plink" href="https://github.com/sadievj97/econ-data-pipeline" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-code"/></svg>View the code on GitHub</a>
+      <a class="plink" href="https://github.com/sadievj97/econ-data-pipeline" target="_blank" rel="noopener"><span class="ghmark" aria-hidden="true"></span>View the code on GitHub</a>
     </div>
   </article>
 </section>
@@ -607,7 +610,7 @@ button[disabled]{opacity:.6;cursor:progress}
         <li class="p-so"><span class="fi"><svg class="ic" aria-hidden="true"><use href="#i-bulb"/></svg></span><div><b>Solution</b><span>Every morning it scores new postings and tailors my resume, each line fact-checked. Dry runs, approval gates and a one-command pause keep me in charge, and it flags questions only I should answer.</span></div></li>
         <li class="p-im"><span class="fi"><svg class="ic" aria-hidden="true"><use href="#i-trend"/></svg></span><div><b>Impact</b><span>A faster application process: quick, tailored applications to the companies I choose, each one approved by me, and 10+ interviews so far.</span></div></li>
       </ul>
-      <a class="plink" href="https://github.com/sadievj97/nyc-startup-applier" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-code"/></svg>View the code on GitHub</a>
+      <a class="plink" href="https://github.com/sadievj97/nyc-startup-applier" target="_blank" rel="noopener"><span class="ghmark" aria-hidden="true"></span>View the code on GitHub</a>
     </div>
   </article>
 </section>
@@ -682,7 +685,8 @@ button[disabled]{opacity:.6;cursor:progress}
       <div class="acts">
         <span class="addr" id="mail">sadievj@gmail.com</span>
         <a class="btn" href="https://www.linkedin.com/in/sadievj" target="_blank" rel="noopener"><img class="li" src="img/linkedin.webp" alt="" width="18" height="18">LinkedIn</a>
-        <a class="btn" href="https://github.com/sadievj97" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-code"/></svg>GitHub</a>
+        <a class="btn" href="https://github.com/sadievj97" target="_blank" rel="noopener"><span class="ghmark" aria-hidden="true"></span>GitHub</a>
+        <a class="btn" href="Resume_JakhongirSadiev.pdf" target="_blank" rel="noopener" download><svg class="ic" aria-hidden="true"><use href="#i-down"/></svg>Resume</a>
         <a class="btn pdf-only" href="Portfolio_JakhongirSadiev.pdf" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-down"/></svg>Portfolio PDF</a>
       </div>
     </div>
