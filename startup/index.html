@@ -104,7 +104,7 @@ h2{font-family:var(--display);font-weight:700;font-size:clamp(28px,3.8vw,40px);l
 .icon .ic{width:26px;height:26px;stroke-width:2}
 .icon.sm{width:44px;height:44px;border-radius:13px}
 .icon.sm .ic{width:22px;height:22px}
-.i-logo{background:none;box-shadow:none;overflow:hidden}.i-logo img{display:block;width:100%;height:100%}.i-cut{background:#E0407A}.i-flip{background:#0F5C63}.i-brief{background:#F08A24}.i-radar{background:#2A8CD6}
+.i-logo{background:none;box-shadow:none;overflow:hidden}.i-edlogo{box-shadow:0 0 0 1px var(--line)}.btn .li{width:18px;height:18px;flex:none;display:block}.i-logo img{display:block;width:100%;height:100%}.i-cut{background:#E0407A}.i-flip{background:#0F5C63}.i-brief{background:#F08A24}.i-radar{background:#2A8CD6}
 .i-pipe{background:#0E7C66}.i-agent{background:#23262F}.i-ed{background:#B3262F}.i-trek{background:#F5B82E;color:#1B2A4A}
 .tag{font-family:var(--mono);font-size:11.5px;color:var(--muted);display:inline-flex;gap:7px;align-items:center;margin-top:2px}
 .tag::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--tc,var(--muted));flex:none}
@@ -119,6 +119,9 @@ h2{font-family:var(--display);font-weight:700;font-size:clamp(28px,3.8vw,40px);l
 .ph{display:grid;gap:10px;align-content:start}
 .duo{position:relative;padding-right:20%}
 .duo .w{position:absolute;right:0;bottom:5%;width:46%}
+#cutcoach .duo{padding-right:0}
+#cutcoach .duo .w{width:48%;right:-10%;bottom:4%}
+#cutcoach .duo .zoom img{aspect-ratio:640/1265;height:auto;object-fit:cover;object-position:50% 0}
 .zoom{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;border-radius:12px;position:relative}
 .zoom img{display:block;width:100%}
 .zoom::after{content:"";position:absolute;right:8px;bottom:8px;width:30px;height:30px;border-radius:50%;background:color-mix(in srgb,var(--ink) 72%,transparent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='6'/%3E%3Cpath d='M20 20l-4.5-4.5M11 8.5v5M8.5 11h5'/%3E%3C/svg%3E") center/18px no-repeat;opacity:0;transition:opacity .2s ease}
@@ -204,6 +207,10 @@ h2{font-family:var(--display);font-weight:700;font-size:clamp(28px,3.8vw,40px);l
 .stack{display:flex;flex-wrap:wrap;gap:8px}
 .chip{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:13px;padding:7px 11px;border-radius:999px;border:1px solid var(--line);background:var(--surface)}
 .chip i{font-style:normal;color:var(--muted)}
+.skills{display:grid;gap:10px;margin-top:4px}
+.sk-row{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr);gap:8px 14px;align-items:center}
+.sk-k{font-family:var(--mono);font-size:12px;color:var(--muted);line-height:1.35}
+@media (max-width:600px){.sk-row{grid-template-columns:1fr;gap:6px}}
 
 .timeline{position:relative;display:grid;gap:12px;padding-left:28px}
 .timeline::before{content:"";position:absolute;left:9px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--accent),var(--spark))}
@@ -359,6 +366,7 @@ button[disabled]{opacity:.6;cursor:progress}
 <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
 <symbol id="i-arrow-l" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
 <symbol id="i-checkc" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 10"/></symbol>
+<symbol id="i-plane" viewBox="0 0 24 24"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></symbol>
 </svg>
 
 <div class="bar"><div class="wrap">
@@ -374,12 +382,14 @@ button[disabled]{opacity:.6;cursor:progress}
     <p class="lede"><strong>I combine strategy, quantitative analysis and AI to solve real-world problems.</strong> Here are nine projects where I have taken an idea from concept to implementation.</p>
   </div>
   <div class="fan" aria-hidden="true">
-    <img class="f1" src="img/dale.webp" alt="" width="640" height="1135">
+    <img class="f1" src="img/dale.webp" alt="" width="640" height="1265">
     <img class="f2" src="img/briefing.webp" alt="" width="640" height="1265">
     <img class="f3" src="img/watch.webp" alt="" width="420" height="670">
   </div>
   <div class="act">
     <div class="cta">
+      <a class="btn" href="https://www.linkedin.com/in/sadievj" target="_blank" rel="noopener"><img class="li" src="img/linkedin.webp" alt="" width="18" height="18">LinkedIn</a>
+      <a class="btn" href="https://github.com/sadievj97" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-code"/></svg>GitHub</a>
       <a class="btn primary" href="#builds"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg>See the projects</a>
       <a class="btn pdf-only" href="Portfolio_JakhongirSadiev.pdf" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-down"/></svg>Portfolio PDF</a>
       <button class="btn" type="button" data-copy="sadievj@gmail.com"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg><span>Copy email</span></button>
@@ -397,8 +407,8 @@ button[disabled]{opacity:.6;cursor:progress}
   <div class="groups">
     <div class="grp g-prod">
       <div class="grp-h"><span class="grp-k">01 · Product thinking · user experience · implementation</span><h3>Products and digital solutions</h3></div>
-      <a class="app" href="#edtrain"><span class="icon sm i-ed"><svg class="ic" aria-hidden="true"><use href="#i-cap"/></svg></span><b>EdTrain</b><span class="d">Course platform with a builder and payments</span><span class="tag t-live">Live website</span></a>
-      <a class="app" href="#trek"><span class="icon sm i-trek"><svg class="ic" aria-hidden="true"><use href="#i-flag"/></svg></span><b>Uzbekistan Trek</b><span class="d">Trek website with applications and ambassadors</span><span class="tag t-live">Live website</span></a>
+      <a class="app" href="#edtrain"><span class="icon sm i-logo i-edlogo"><img src="img/edtrain-icon.webp" alt="" width="96" height="96"></span><b>EdTrain</b><span class="d">Course platform with a builder and payments</span><span class="tag t-live">Live website</span></a>
+      <a class="app" href="#trek"><span class="icon sm i-trek"><svg class="ic" aria-hidden="true"><use href="#i-plane"/></svg></span><b>Uzbekistan Trek</b><span class="d">Trek website with applications and ambassadors</span><span class="tag t-live">Live website</span></a>
       <a class="app" href="#wristflip"><span class="icon sm i-flip"><svg class="ic" aria-hidden="true"><use href="#i-watch"/></svg></span><b>WristFlip</b><span class="d">Turns e-book pages from my watch</span><span class="tag t-priv">Private · demo</span></a>
       <a class="app" href="#dale"><span class="icon sm i-logo"><img src="img/dale-icon.webp" alt="" width="128" height="128"></span><b>¡Dale!</b><span class="d">Spanish tutor that tracks the words I know</span><span class="tag t-priv">Private · demo</span></a>
       <a class="app" href="#cutcoach"><span class="icon sm i-cut"><svg class="ic" aria-hidden="true"><use href="#i-dumbbell"/></svg></span><b>CutCoach</b><span class="d">Training app for my phone and my watch</span><span class="tag t-pub">Public on GitHub</span></a>
@@ -434,12 +444,12 @@ button[disabled]{opacity:.6;cursor:progress}
       <button class="zoom front" type="button" data-full="img/edtrain-builder.webp" aria-label="Enlarge the EdTrain lesson preview"><img src="img/edtrain-builder.webp" alt="EdTrain lesson previewed as a student: the course outline and the first lesson" width="1566" height="1129" loading="lazy"></button>
     </div>
     <div class="wtxt">
-      <div class="ph-h"><span class="icon sm i-ed"><svg class="ic" aria-hidden="true"><use href="#i-cap"/></svg></span><div><span class="nm">EdTrain</span><br><span class="tag t-live">Live since October 2026 · edtraingroup.com</span></div></div>
+      <div class="ph-h"><span class="icon sm i-logo i-edlogo"><img src="img/edtrain-icon.webp" alt="" width="96" height="96"></span><div><span class="nm">EdTrain</span><br><span class="tag t-live">Live since October 2026 · edtraingroup.com</span></div></div>
       <h3>A course platform, payments included</h3>
       <ul class="fl psi">
         <li class="p-pr"><span class="fi"><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg></span><div><b>Problem</b><span>Course creators often need three tools: a course builder such as Articulate 360, a course site and a payment service.</span></div></li>
         <li class="p-so"><span class="fi"><svg class="ic" aria-hidden="true"><use href="#i-bulb"/></svg></span><div><b>Solution</b><span>One platform: write lessons, preview them as a student and publish, with payments in soums through Payme, Click and Uzum.</span></div></li>
-        <li class="p-im"><span class="fi"><svg class="ic" aria-hidden="true"><use href="#i-trend"/></svg></span><div><b>Impact</b><span>One site does the work of three tools, live in Uzbek, Russian and English.</span></div></li>
+        <li class="p-im"><span class="fi"><svg class="ic" aria-hidden="true"><use href="#i-trend"/></svg></span><div><b>Impact</b><span>Now training teachers across Uzbekistan in AI and digital education, healthcare professionals through train-the-trainer courses, economists at the Central Bank and professors at Central Asian University, helping strengthen the country's education system.</span></div></li>
       </ul>
       <a class="plink" href="https://edtraingroup.com" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-ext"/></svg>Visit edtraingroup.com</a>
     </div>
@@ -447,12 +457,12 @@ button[disabled]{opacity:.6;cursor:progress}
   <article class="wide flip" id="trek">
     <div class="shots"><button class="zoom" type="button" data-full="img/trek.webp" aria-label="Enlarge the Uzbekistan Trek website"><img src="img/trek.webp" alt="Uzbekistan Trek website: the ambassador program page with photos from Samarkand, Bukhara and the Senate" width="1566" height="951" loading="lazy"></button></div>
     <div class="wtxt">
-      <div class="ph-h"><span class="icon sm i-trek"><svg class="ic" aria-hidden="true"><use href="#i-flag"/></svg></span><div><span class="nm">Uzbekistan Trek</span><br><span class="tag t-live">Live · uzbekistantrek.com</span></div></div>
+      <div class="ph-h"><span class="icon sm i-trek"><svg class="ic" aria-hidden="true"><use href="#i-plane"/></svg></span><div><span class="nm">Uzbekistan Trek</span><br><span class="tag t-live">Live · uzbekistantrek.com</span></div></div>
       <h3>Two treks, 100 students</h3>
       <ul class="fl psi">
         <li class="p-pr"><span class="fi"><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg></span><div><b>Problem</b><span>Bringing Harvard and MIT graduate students to Uzbekistan meant building everything from scratch: the program, the contracts, the payments and the applications.</span></div></li>
         <li class="p-so"><span class="fi"><svg class="ic" aria-hidden="true"><use href="#i-bulb"/></svg></span><div><b>Solution</b><span>I built the 8-day program, handled $140K+ in payments and contracts as sole treasurer, and built the website for applications and ambassadors with Claude Code.</span></div></li>
-        <li class="p-im"><span class="fi"><svg class="ic" aria-hidden="true"><use href="#i-trend"/></svg></span><div><b>Impact</b><span>100 students over two treks, in 2025 and 2026; we met the President, ministers and the Senate Chairwoman. The 2027 trek, in March, is open to other universities through ambassadors.</span></div></li>
+        <li class="p-im"><span class="fi"><svg class="ic" aria-hidden="true"><use href="#i-trend"/></svg></span><div><b>Impact</b><span>100 students over two treks, in 2025 and 2026; we met the President, ministers, the Senate Chairwoman and CEOs of leading companies. The 2027 trek, in March, is open to other universities through ambassadors.</span></div></li>
       </ul>
       <a class="plink" href="https://uzbekistantrek.com" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-ext"/></svg>Visit uzbekistantrek.com</a>
     </div>
@@ -466,7 +476,7 @@ button[disabled]{opacity:.6;cursor:progress}
         <ul class="fl psi">
           <li class="p-pr"><span class="fi"><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg></span><div><b>Problem</b><span>Reading on a phone means tapping the screen for every page.</span></div></li>
           <li class="p-so"><span class="fi"><svg class="ic" aria-hidden="true"><use href="#i-bulb"/></svg></span><div><b>Solution</b><span>A wrist flick, a turn of the bezel or a tap on the watch turns the page, forward or back. It works only inside reading apps, never on the lock screen, and has no internet access. Ordinary movement is ignored: tested on 21 simulated motions, checking the time, fidgeting and bumps do not turn the page.</span></div></li>
-          <li class="p-im"><span class="fi"><svg class="ic" aria-hidden="true"><use href="#i-trend"/></svg></span><div><b>Impact</b><span>Pages turn without touching the phone, anywhere hands are busy: a cook following a recipe, a musician turning sheet music, a mechanic reading a manual in gloves, or someone with arthritis or a tremor who finds tapping a screen hard.</span></div></li>
+          <li class="p-im"><span class="fi"><svg class="ic" aria-hidden="true"><use href="#i-trend"/></svg></span><div><b>Impact</b><span>Pages turn without touching the phone. Ready to be deployed for cooks following a recipe, and useful anywhere hands are busy: a musician turning sheet music, a mechanic reading a manual in gloves, or someone with arthritis or a tremor who finds tapping a screen hard.</span></div></li>
         </ul>
       </div>
       <figure class="flipdemo">
@@ -495,13 +505,13 @@ button[disabled]{opacity:.6;cursor:progress}
       <div class="ph">
         <div class="car" data-car>
           <div class="car-track" tabindex="0" role="group" aria-label="¡Dale! screens, four in all: use the arrow keys or the buttons below">
-            <button class="zoom" type="button" data-full="img/dale.webp" data-cap="Home: a 43-day streak and 359 words known" aria-label="Enlarge the ¡Dale! home screen"><img src="img/dale.webp" alt="¡Dale! home screen on Friday 11 December: 42 of 60 XP today, a 43-day streak, 359 words known, level A2, and the next word round of 97 reviews and 5 new words" width="640" height="1135" loading="lazy"></button>
-            <button class="zoom" type="button" data-full="img/dale-round.webp" data-cap="After a round: when each word comes back" aria-label="Enlarge the round summary"><img src="img/dale-round.webp" alt="Round summary: 12 words, 10 of 12 right on the first try, 26 XP, and when each word comes back, from tomorrow for a missed word to 131 days for a known one" width="640" height="1135" loading="lazy"></button>
-            <button class="zoom" type="button" data-full="img/dale-grammar.webp" data-cap="Grammar: a score for every topic" aria-label="Enlarge the grammar page"><img src="img/dale-grammar.webp" alt="Grammar page: topics in the course's order, from gender and articles to hay, each with a score" width="640" height="1135" loading="lazy"></button>
-            <button class="zoom" type="button" data-full="img/dale-listen.webp" data-cap="Listen: stories Claude writes at my level" aria-label="Enlarge the listen page"><img src="img/dale-listen.webp" alt="Listen page: hands-free audio, dictation and short stories that Claude writes at my level, set in Mexico City" width="640" height="1135" loading="lazy"></button>
+            <button class="zoom" type="button" data-full="img/dale.webp" data-cap="Home page" aria-label="Enlarge the ¡Dale! home screen"><img src="img/dale.webp" alt="¡Dale! home screen on Friday 11 December: 42 of 60 XP today, a 43-day streak, 359 words known, level A2, and the next word round of 97 reviews and 5 new words" width="640" height="1265" loading="lazy"></button>
+            <button class="zoom" type="button" data-full="img/dale-round.webp" data-cap="After a round: when each word comes back" aria-label="Enlarge the round summary"><img src="img/dale-round.webp" alt="Round summary: 12 words, 10 of 12 right on the first try, 26 XP, and when each word comes back, from tomorrow for a missed word to 131 days for a known one" width="640" height="1265" loading="lazy"></button>
+            <button class="zoom" type="button" data-full="img/dale-grammar.webp" data-cap="Grammar: a score for every topic" aria-label="Enlarge the grammar page"><img src="img/dale-grammar.webp" alt="Grammar page: topics in the course's order, from gender and articles to hay, each with a score" width="640" height="1265" loading="lazy"></button>
+            <button class="zoom" type="button" data-full="img/dale-listen.webp" data-cap="Listen: stories Claude writes at my level" aria-label="Enlarge the listen page"><img src="img/dale-listen.webp" alt="Listen page: hands-free audio, dictation and short stories that Claude writes at my level, set in Mexico City" width="640" height="1265" loading="lazy"></button>
           </div>
           <div class="car-nav"><button class="car-btn" type="button" data-dir="-1" aria-label="Previous screen"><svg class="ic" aria-hidden="true"><use href="#i-arrow-l"/></svg></button><span class="car-dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span><button class="car-btn" type="button" data-dir="1" aria-label="Next screen"><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button></div>
-          <p class="cap car-cap" aria-live="polite">Home: a 43-day streak and 359 words known</p>
+          <p class="cap car-cap" aria-live="polite">Home page</p>
         </div>
       </div>
       <div class="ptxt">
@@ -619,11 +629,12 @@ button[disabled]{opacity:.6;cursor:progress}
       <h2 id="about-h">Who builds them</h2>
       <p style="margin-top:14px">I am Jakhongir Sadiev, a Harvard master's in economics graduate in New York. I work at the intersection of strategy, economics and technology. I approach problems analytically, understand the operational realities behind them and build practical solutions that deliver results.</p>
       <p class="slope">I may not start with the highest intercept, but I bring the steepest slope.</p>
-      <div class="stack" aria-label="Tools">
-        <span class="chip">R <i>advanced</i></span><span class="chip">Excel <i>advanced</i></span><span class="chip">ArcGIS Pro <i>advanced</i></span><span class="chip">PowerPoint <i>advanced</i></span><span class="chip">Python <i>intermediate</i></span><span class="chip">Stata <i>intermediate</i></span><span class="chip">Claude Code <i>daily</i></span><span class="chip">Claude API <i>in builds</i></span>
-      </div>
-      <div class="stack" aria-label="Skills" style="margin-top:8px">
-        <span class="chip">Operations</span><span class="chip">Go-to-market</span><span class="chip">Pricing</span><span class="chip">Procurement</span><span class="chip">Vendor management</span><span class="chip">Project management</span><span class="chip">Business development</span>
+      <div class="skills">
+        <div class="sk-row"><span class="sk-k">Data and analysis</span><div class="stack" aria-label="Data and analysis"><span class="chip">R <i>advanced</i></span><span class="chip">Excel <i>advanced</i></span><span class="chip">Python <i>intermediate</i></span><span class="chip">Stata <i>intermediate</i></span></div></div>
+        <div class="sk-row"><span class="sk-k">Mapping and presenting</span><div class="stack" aria-label="Mapping and presenting"><span class="chip">ArcGIS Pro <i>advanced</i></span><span class="chip">PowerPoint <i>advanced</i></span></div></div>
+        <div class="sk-row"><span class="sk-k">Building with AI</span><div class="stack" aria-label="Building with AI"><span class="chip">Claude Code <i>daily</i></span><span class="chip">Claude API <i>in builds</i></span></div></div>
+        <div class="sk-row"><span class="sk-k">Operations</span><div class="stack" aria-label="Operations"><span class="chip">Operations</span><span class="chip">Project management</span><span class="chip">Procurement</span><span class="chip">Vendor management</span></div></div>
+        <div class="sk-row"><span class="sk-k">Business and growth</span><div class="stack" aria-label="Business and growth"><span class="chip">Go-to-market</span><span class="chip">Pricing</span><span class="chip">Business development</span></div></div>
       </div>
     </div>
   </div>
@@ -636,7 +647,7 @@ button[disabled]{opacity:.6;cursor:progress}
 </section>
 
 <section id="experience" aria-labelledby="exp-h">
-  <div class="sh"><div><h2 id="exp-h">Experience</h2><p class="sub">Newest first. Every role, a new sector learned fast.</p></div></div>
+  <div class="sh"><div><h2 id="exp-h">Experience</h2><p class="sub">In reverse chronological order.</p></div></div>
   <div class="timeline">
     <article class="rel"><img class="badge logo" src="img/job-dillinger.webp" alt="" width="96" height="96"><div><h3>Consultant</h3><div class="org">Dillinger Research and Applied Data · Boston, MA</div><p class="hi">Redrew a city's school map in ArcGIS Pro for 24,000 students and 45 schools, with a student-level model checked by an independent Python re-run. Built the transition plan, which moves 39% fewer students than a full switch and leaves no school over capacity. Shaped the city's 15 to 25 year school plan with population-growth scenarios and student forecasts for 4,000+ planned homes.</p></div><div class="ver">2026 to now</div></article>
     <article class="rel"><img class="badge logo" src="img/edu-harvard.webp" alt="" width="96" height="96"><div><h3>Master's in economics, then teaching</h3><div class="org">Harvard University · Econometrics and Quantitative Economics</div><p class="hi">Teaching Assistant for Central Asia in Global Politics and Teaching Fellow for Behavioral Economics: managed a class of 75 students, taught them and graded their work. Also online TA for 85+ students in the HKS Public Leadership Credential, and GIS Research Assistant at the Center for International Development.</p></div><div class="ver">2024 to now</div></article>
@@ -646,8 +657,8 @@ button[disabled]{opacity:.6;cursor:progress}
   </div>
   <h3 class="edu-h">Education</h3>
   <div class="edu">
-    <div class="ed"><div class="ed-top"><img class="badge logo" src="img/edu-harvard.webp" alt="" width="96" height="96"><span class="ver">2024 to 2026</span></div><b>Harvard Kennedy School</b><span class="dg">Master's in economics (Econometrics and Quantitative Economics, STEM)</span><span class="aw">Harvard International Scholarship ($85K); Nurlan Kapparov Fellowship ($50K), its first recipient from Uzbekistan</span></div>
-    <div class="ed"><div class="ed-top"><img class="badge logo" src="img/edu-auburn.webp" alt="" width="96" height="96"><span class="ver">2022 to 2024</span></div><b>Auburn University</b><span class="dg">Master of Public Administration</span><span class="aw">GPA 4.0; Outstanding MPA Student Award; Fulbright ($130K), 1 of 3 in Uzbekistan</span></div>
+    <div class="ed"><div class="ed-top"><img class="badge logo" src="img/edu-harvard.webp" alt="" width="96" height="96"><span class="ver">2024 to 2026</span></div><b>Harvard Kennedy School</b><span class="dg">Master's in economics (Econometrics and Quantitative Economics, STEM)</span><span class="aw">Harvard International Scholarship ($85K)<br>Nurlan Kapparov Fellowship ($50K), its first recipient from Uzbekistan</span></div>
+    <div class="ed"><div class="ed-top"><img class="badge logo" src="img/edu-auburn.webp" alt="" width="96" height="96"><span class="ver">2022 to 2024</span></div><b>Auburn University</b><span class="dg">Master of Public Administration</span><span class="aw">GPA 4.0<br>Outstanding MPA Student Award<br>Fulbright ($130K), 1 of 3 in Uzbekistan</span></div>
     <div class="ed"><div class="ed-top"><img class="badge logo" src="img/edu-westminster.webp" alt="" width="96" height="96"><span class="ver">2015 to 2019</span></div><b>University of Westminster</b><span class="dg">BA (Hons) Business Administration</span><span class="aw">Elected General Secretary of the Students' Union</span></div>
   </div>
 </section>
@@ -670,7 +681,7 @@ button[disabled]{opacity:.6;cursor:progress}
       <p>I am open to opportunities in strategy, consulting, AI and technology-driven problem-solving. Email me or connect with me on LinkedIn.</p>
       <div class="acts">
         <span class="addr" id="mail">sadievj@gmail.com</span>
-        <a class="btn" href="https://www.linkedin.com/in/sadievj" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-link"/></svg>LinkedIn</a>
+        <a class="btn" href="https://www.linkedin.com/in/sadievj" target="_blank" rel="noopener"><img class="li" src="img/linkedin.webp" alt="" width="18" height="18">LinkedIn</a>
         <a class="btn" href="https://github.com/sadievj97" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-code"/></svg>GitHub</a>
         <a class="btn pdf-only" href="Portfolio_JakhongirSadiev.pdf" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-down"/></svg>Portfolio PDF</a>
       </div>
