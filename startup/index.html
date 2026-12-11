@@ -208,7 +208,7 @@ h2{font-family:var(--display);font-weight:700;font-size:clamp(28px,3.8vw,40px);l
 .timeline{position:relative;display:grid;gap:12px;padding-left:28px}
 .timeline::before{content:"";position:absolute;left:9px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--accent),var(--spark))}
 .rel{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 20px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center}
-.rel::before{content:"";position:absolute;left:-25px;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:var(--surface);border:3px solid var(--accent)}
+.rel::before{content:"";position:absolute;left:-29px;top:50%;width:14px;height:14px;margin-top:-10px;border-radius:50%;background:var(--surface);border:3px solid var(--accent)}
 .badge{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:16px;color:#fff}
 .rel h3{font-family:var(--display);font-size:18.5px;margin:0;line-height:1.2}
 .rel .org{color:var(--muted);font-size:14px}
@@ -265,6 +265,8 @@ dialog.lb p{color:#F3F4F7;text-align:center;font-size:14px;margin:12px auto 0;ma
 .edu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .ed{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 18px;display:grid;gap:4px;align-content:start}
 .ed .ver{text-align:left}
+.ed-top{display:flex;gap:12px;align-items:center;margin-bottom:6px}
+.ed .badge{font-size:14px;letter-spacing:-.01em}
 .ed b{font-family:var(--display);font-size:17px;line-height:1.2}
 .ed .dg{font-size:14.5px}
 .ed .aw{font-size:13.5px;color:var(--muted);line-height:1.45;margin-top:4px}
@@ -643,9 +645,9 @@ button[disabled]{opacity:.6;cursor:progress}
   </div>
   <h3 class="edu-h">Education</h3>
   <div class="edu">
-    <div class="ed"><span class="ver">2024 to 2026</span><b>Harvard Kennedy School</b><span class="dg">Master's in economics (Econometrics and Quantitative Economics, STEM)</span><span class="aw">Harvard International Scholarship ($85K); Nurlan Kapparov Fellowship ($50K), its first recipient from Uzbekistan</span></div>
-    <div class="ed"><span class="ver">2022 to 2024</span><b>Auburn University</b><span class="dg">Master of Public Administration</span><span class="aw">GPA 4.0; Outstanding MPA Student Award; Fulbright ($130K), 1 of 3 in Uzbekistan</span></div>
-    <div class="ed"><span class="ver">2015 to 2019</span><b>University of Westminster</b><span class="dg">BA (Hons) Business Administration</span><span class="aw">Elected General Secretary of the Students' Union</span></div>
+    <div class="ed"><div class="ed-top"><div class="badge" style="background:#A51C30" aria-hidden="true">HKS</div><span class="ver">2024 to 2026</span></div><b>Harvard Kennedy School</b><span class="dg">Master's in economics (Econometrics and Quantitative Economics, STEM)</span><span class="aw">Harvard International Scholarship ($85K); Nurlan Kapparov Fellowship ($50K), its first recipient from Uzbekistan</span></div>
+    <div class="ed"><div class="ed-top"><div class="badge" style="background:#0C2340" aria-hidden="true">AU</div><span class="ver">2022 to 2024</span></div><b>Auburn University</b><span class="dg">Master of Public Administration</span><span class="aw">GPA 4.0; Outstanding MPA Student Award; Fulbright ($130K), 1 of 3 in Uzbekistan</span></div>
+    <div class="ed"><div class="ed-top"><div class="badge" style="background:#23262F" aria-hidden="true">UW</div><span class="ver">2015 to 2019</span></div><b>University of Westminster</b><span class="dg">BA (Hons) Business Administration</span><span class="aw">Elected General Secretary of the Students' Union</span></div>
   </div>
 </section>
 
